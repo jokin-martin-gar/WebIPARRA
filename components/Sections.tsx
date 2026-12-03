@@ -1,0 +1,319 @@
+import {
+  ArrowRight,
+  BellOff,
+  CalendarClock,
+  Check,
+  ClipboardList,
+  Factory,
+  FileText,
+  FolderInput,
+  Gavel,
+  Handshake,
+  Inbox,
+  Phone,
+  RefreshCw,
+  Rocket,
+  Search,
+  ServerCog,
+  ShieldCheck,
+  Smartphone,
+  Store,
+  Target,
+  UserCheck,
+  Users,
+} from "lucide-react";
+import { DemoStill, DemoVideo } from "./DemoVideo";
+import { IconBox, iconProps, SectionHead } from "./ui";
+import type { Lang } from "@/lib/i18n";
+import { home } from "@/lib/i18n";
+import { ids } from "@/lib/text";
+import type { Messages } from "@/messages/es";
+
+type P = { t: Messages; lang: Lang };
+
+export function Hero({ t, lang }: P) {
+  const base = home(lang);
+  return (
+    <section className="relative overflow-hidden border-b border-line bg-white" aria-labelledby="hero-title">
+      <div className="container grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+        <div className="lg:col-span-5">
+          <h1 id="hero-title" className="text-[2.125rem] leading-[1.15] tracking-[-0.01em] md:text-[2.75rem]">
+            {t.hero.title}
+          </h1>
+          <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted md:text-lg">{t.hero.subtitle}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={`${base}#${ids.contact}`} className="btn-primary">
+              {t.hero.ctaPrimary}
+            </a>
+            <a href={`${base}#${ids.how}`} className="btn-outline">
+              {t.hero.ctaSecondary}
+            </a>
+          </div>
+          <a href={`${base}#${ids.pricing}`} className="mt-5 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-copper hover:underline hover:underline-offset-4">
+            {t.hero.priceLink}
+            <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+          <ul className="mt-10 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-5 font-mono text-[0.72rem] uppercase tracking-wide text-muted">
+            {t.hero.sources.map((s) => (
+              <li key={s} className="flex items-center gap-1.5">
+                <span className="h-1 w-1 rounded-full bg-copper-bright" aria-hidden="true" />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-7">
+          <DemoVideo
+            name="demo"
+            mobileName="demo-movil"
+            label={t.hero.videoLabel}
+            playLabel={t.video.play}
+            badge={{ text: t.video.badge, href: `${base}#${ids.contact}` }}
+            note={t.video.fictitious}
+            priority
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Problem({ t }: P) {
+  const icons = [BellOff, Gavel, Users];
+  return (
+    <section className="section bg-paper" aria-labelledby="problem-title">
+      <div className="container">
+        <SectionHead id="problem-title" eyebrow={t.problem.eyebrow} title={t.problem.title} />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {t.problem.items.map((it, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={it.title} className="card p-6" data-reveal>
+                <IconBox>
+                  <Icon {...iconProps} />
+                </IconBox>
+                <h3 className="mt-5 text-lg leading-snug">{it.title}</h3>
+                <p className="mt-2 text-[0.975rem] text-muted">{it.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function How({ t }: P) {
+  const icons = [ClipboardList, RefreshCw, Target];
+  return (
+    <section id={ids.how} className="section" aria-labelledby="how-title">
+      <div className="container">
+        <SectionHead id="how-title" eyebrow={t.how.eyebrow} title={t.how.title} intro={t.how.intro} />
+        <ol className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+          {t.how.steps.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={s.title} className="relative border-t-2 border-navy pt-6" data-reveal>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-sm text-copper">0{i + 1}</span>
+                  <Icon size={22} strokeWidth={1.5} className="text-navy" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-xl">{s.title}</h3>
+                <p className="mt-2 text-muted">{s.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const moduleMedia: Record<string, { clip?: string; still?: string }> = {
+  panel: { still: "/videos/still-panel.webp" },
+  asistente: { clip: "clip-asistente" },
+  persona: { clip: "clip-persona" },
+  normativa: { still: "/videos/still-normativa.webp" },
+  simulador: { clip: "clip-simulador" },
+  informes: { clip: "clip-informes" },
+};
+
+export function Modules({ t, lang }: P) {
+  const base = home(lang);
+  return (
+    <section id={ids.modules} className="section border-t border-line bg-paper" aria-labelledby="modules-title">
+      <div className="container">
+        <SectionHead id="modules-title" eyebrow={t.modules.eyebrow} title={t.modules.title} intro={t.modules.intro} />
+        <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {t.modules.items.map((m) => {
+            const media = moduleMedia[m.id];
+            return (
+              <li key={m.id} data-reveal>
+                {media.clip ? (
+                  <DemoVideo name={media.clip} label={m.media} playLabel={t.video.play} size="sm" note={t.video.fictitious} />
+                ) : (
+                  <DemoStill src={media.still!} alt={m.media} note={t.video.fictitious} />
+                )}
+                <h3 className="mt-5 text-xl">{m.title}</h3>
+                <p className="mt-2 max-w-prose text-muted">{m.text}</p>
+                <a href={`${base}#${ids.contact}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
+                  {t.modules.ask}
+                  <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Automations({ t }: P) {
+  const icons = [Inbox, Smartphone, FolderInput, CalendarClock];
+  return (
+    <section id={ids.automations} className="section" aria-labelledby="auto-title">
+      <div className="container grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionHead id="auto-title" eyebrow={t.automations.eyebrow} title={t.automations.title} intro={t.automations.intro} />
+          <ul className="mt-8 space-y-3" data-reveal>
+            {t.automations.points.map((p) => (
+              <li key={p} className="flex gap-3 text-[0.975rem]">
+                <Check size={18} strokeWidth={2} className="mt-1 shrink-0 text-copper" aria-hidden="true" />
+                <span className="font-medium text-navy">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+          {t.automations.items.map((a, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={a.title} className="card p-6" data-reveal>
+                <IconBox>
+                  <Icon {...iconProps} />
+                </IconBox>
+                <h3 className="mt-5 text-lg">{a.title}</h3>
+                <p className="mt-2 text-[0.975rem] text-muted">{a.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Audience({ t }: P) {
+  const icons = [Factory, Store];
+  return (
+    <section className="section border-y border-line bg-cream" aria-labelledby="audience-title">
+      <div className="container">
+        <SectionHead id="audience-title" eyebrow={t.audience.eyebrow} title={t.audience.title} intro={t.audience.intro} />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {t.audience.groups.map((g, i) => {
+            const Icon = icons[i];
+            return (
+              <div key={g.title} className="card p-6 md:p-8" data-reveal>
+                <div className="flex items-center gap-4">
+                  <IconBox>
+                    <Icon {...iconProps} />
+                  </IconBox>
+                  <h3 className="text-xl">{g.title}</h3>
+                </div>
+                <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {g.items.map((it) => (
+                    <li key={it} className="flex gap-2.5 text-[0.975rem]">
+                      <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-copper-bright" aria-hidden="true" />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Start({ t }: P) {
+  const icons = [Phone, Search, Rocket, RefreshCw];
+  return (
+    <section className="section" aria-labelledby="start-title">
+      <div className="container">
+        <SectionHead id="start-title" eyebrow={t.start.eyebrow} title={t.start.title} />
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {t.start.steps.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={s.title} className="relative" data-reveal>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-navy/20 bg-white font-mono text-sm text-navy">{i + 1}</span>
+                  <span className="hidden h-px flex-1 bg-line lg:block" aria-hidden="true" />
+                  <Icon size={20} strokeWidth={1.5} className="text-navy lg:hidden" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-lg">{s.title}</h3>
+                <p className="mt-2 text-[0.975rem] text-muted">{s.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-10 flex items-start gap-3 rounded-lg border border-copper/25 bg-copper-soft/50 p-4 text-[0.975rem] text-ink md:items-center" data-reveal>
+          <Handshake size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-copper md:mt-0" aria-hidden="true" />
+          {t.start.pilot}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function Team({ t }: P) {
+  return (
+    <section id={ids.about} className="section border-t border-line bg-paper" aria-labelledby="team-title">
+      <div className="container">
+        <SectionHead id="team-title" eyebrow={t.team.eyebrow} title={t.team.title} intro={t.team.intro} />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {t.team.people.map((p) => (
+            <li key={p.name} className="card p-6" data-reveal>
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-mono text-base font-medium tracking-wide text-white" aria-hidden="true">
+                  {p.initials}
+                </span>
+                <div>
+                  <h3 className="text-lg leading-tight">{p.name}</h3>
+                  <p className="mt-1 text-sm text-copper">{p.role}</p>
+                </div>
+              </div>
+              <p className="mt-5 text-[0.975rem] text-muted">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Trust({ t }: P) {
+  const icons = [ShieldCheck, FileText, ServerCog, UserCheck];
+  return (
+    <section className="section" aria-labelledby="trust-title">
+      <div className="container">
+        <SectionHead id="trust-title" eyebrow={t.trust.eyebrow} title={t.trust.title} />
+        <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {t.trust.items.map((it, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={it.title} data-reveal>
+                <Icon size={24} strokeWidth={1.5} className="text-navy" aria-hidden="true" />
+                <h3 className="mt-4 text-base">{it.title}</h3>
+                <p className="mt-2 text-[0.95rem] text-muted">{it.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

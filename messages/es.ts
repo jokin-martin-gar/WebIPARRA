@@ -1,0 +1,534 @@
+/**
+ * TEXTOS EN CASTELLANO (idioma por defecto).
+ * eu.ts y en.ts tienen exactamente la misma estructura: TypeScript no deja compilar si falta una clave.
+ *
+ * Marcadores que se rellenan desde lib/site.ts: {email} {phoneMaider} {phoneJoaquin} {phoneOffice}
+ * REGLA DE PRECIOS: aquí no puede aparecer ninguna cifra de la tarifa de Iparra.
+ */
+export const es = {
+  meta: {
+    title: "Iparra Laboral · El norte laboral de tu empresa",
+    description:
+      "Iparra cruza la normativa laboral con la situación real de tu empresa y te dice qué hacer antes de que llegue el problema. Y automatizamos las tareas repetitivas de tu oficina.",
+    ogAlt: "Iparra Laboral · El norte laboral de tu empresa",
+  },
+  nav: {
+    how: "Cómo funciona",
+    modules: "Módulos",
+    automations: "Automatizaciones",
+    pricing: "Cómo trabajamos",
+    about: "Quiénes somos",
+    contact: "Contacto",
+    cta: "Hablemos 15 minutos",
+    menu: "Abrir menú",
+    close: "Cerrar menú",
+    skip: "Saltar al contenido",
+    language: "Idioma",
+    home: "Iparra Laboral, ir al inicio",
+    main: "Navegación principal",
+  },
+  hero: {
+    title: "El norte laboral de tu empresa",
+    subtitle:
+      "Iparra cruza la normativa con la situación real de tu empresa y te dice qué hacer antes de que llegue el problema. Y automatizamos las tareas repetitivas de tu oficina.",
+    ctaPrimary: "Solicita una reunión",
+    ctaSecondary: "Ver cómo funciona",
+    priceLink: "¿Cuánto cuesta?",
+    sources: ["Estatuto de los Trabajadores", "Convenio colectivo", "Seguridad Social", "Prevención de riesgos", "Jurisprudencia"],
+    videoLabel:
+      "Vídeo sin sonido: una persona recorre la demo de Iparra con una empresa ficticia. Se ven el panel con semáforo, el asistente ante un conflicto, la ficha de una persona, la normativa, el simulador y los informes.",
+  },
+  video: {
+    badge: "Demo privada · Solicita acceso",
+    play: "Ver vídeo",
+    fictitious: "Datos ficticios",
+  },
+  problem: {
+    eyebrow: "El problema",
+    title: "Tres cosas que una gerencia conoce bien",
+    items: [
+      {
+        title: "La normativa cambia y nadie te avisa.",
+        text: "Un convenio nuevo, un cambio en cotizaciones, una sentencia. Te enteras tarde, cuando ya toca corregir.",
+      },
+      {
+        title: "Un conflicto mal gestionado cuesta dinero.",
+        text: "Un plazo que se pasa o una carta mal redactada convierten un problema interno en una demanda.",
+      },
+      {
+        title: "Las decisiones de plantilla se toman a ojo.",
+        text: "Ampliar un turno o pasar de 100 personas cambia tus obligaciones. Mejor saberlo antes de decidir.",
+      },
+    ],
+  },
+  how: {
+    eyebrow: "Cómo funciona",
+    title: "La ley, aplicada a tu empresa",
+    intro: "Iparra no te da la ley. Te da la ley aplicada a tu empresa, en tres pasos.",
+    steps: [
+      {
+        title: "Cuestionario de situación",
+        text: "Unos 15 minutos. Plantilla, turnos, convenio, prevención y conflictos abiertos: lo que Iparra necesita saber de vosotros.",
+      },
+      {
+        title: "Revisión mensual",
+        text: "Cada mes revisamos contigo lo que ha cambiado: altas, bajas, contratos que vencen y normas nuevas.",
+      },
+      {
+        title: "Respuestas para tu empresa, no genéricas",
+        text: "Cada alerta cita la norma y el dato de tu empresa en que se basa. Sabes qué hacer y por qué.",
+      },
+    ],
+  },
+  modules: {
+    eyebrow: "Módulos",
+    title: "La app, pieza a pieza",
+    intro: "Cada módulo resuelve una parte del trabajo laboral. Se combinan según el plan que elijas.",
+    ask: "Pregúntanos por esta pieza",
+    items: [
+      {
+        id: "panel",
+        title: "Panel con semáforo",
+        text: "El estado laboral de tu empresa de un vistazo: verde, ámbar o rojo, con el motivo y las alertas ordenadas por gravedad y plazo.",
+        media: "Captura de la demo: panel de inicio con el semáforo en ámbar y el desglose por áreas.",
+      },
+      {
+        id: "asistente",
+        title: "Asistente de incidencias",
+        text: "Cuentas lo que ha pasado y recibes el nivel de riesgo, la normativa aplicable y las actuaciones en orden. Con el documento listo para revisar y firmar.",
+        media: "Clip sin sonido: el asistente analiza un conflicto en el turno de noche y prepara una citación.",
+      },
+      {
+        id: "persona",
+        title: "Ficha de cada persona",
+        text: "Todo lo que le pasa a cada trabajador en un sitio: contrato, turno, bajas, reducción de jornada, teletrabajo o si forma parte del comité.",
+        media: "Clip sin sonido: búsqueda de una persona en la plantilla y su situación.",
+      },
+      {
+        id: "normativa",
+        title: "Normativa y cumplimiento",
+        text: "Tu porcentaje de cumplimiento por áreas, qué falta y qué hacer primero. Y en cada norma, cómo te afecta a ti.",
+        media: "Captura de la demo: cumplimiento global y por áreas.",
+      },
+      {
+        id: "simulador",
+        title: "Simulador",
+        text: "Antes de ampliar, reducir o cambiar turnos, ves qué obligaciones cambian y qué supone cada opción.",
+        media: "Clip sin sonido: simulación de una ampliación de plantilla y su cuadro de mando.",
+      },
+      {
+        id: "informes",
+        title: "Informes",
+        text: "Absentismo, impacto de un convenio, cumplimiento. Informes con tu marca, listos para el comité de dirección.",
+        media: "Clip sin sonido: apertura de un informe de absentismo.",
+      },
+    ],
+  },
+  automations: {
+    eyebrow: "Automatizaciones",
+    title: "Automatizaciones a medida",
+    intro: "Las tareas repetitivas de la oficina, hechas solas.",
+    items: [
+      { title: "Correo resumido y priorizado", text: "Al empezar el día tienes un resumen de lo que llegó fuera de horario, ordenado por urgencia." },
+      { title: "Partes de trabajo digitales", text: "El parte se rellena en el móvil, en el taller o en la obra. Nadie lo vuelve a pasar a mano." },
+      { title: "Informes que se archivan solos", text: "Cada informe va a la carpeta de su cliente o de su pedido, con el nombre correcto." },
+      { title: "Agendas con avisos", text: "Vencimientos, revisiones y citas, con aviso a la persona adecuada y a tiempo." },
+    ],
+    points: [
+      "Se contratan con la app o por separado.",
+      "Funcionan en castellano, euskera e inglés.",
+      "Precio cerrado de catálogo. Nunca cobramos por horas.",
+    ],
+  },
+  audience: {
+    eyebrow: "Para quién",
+    title: "Pymes industriales y de servicios",
+    intro: "Empresas con plantilla propia y una oficina que no da abasto.",
+    groups: [
+      { title: "Industria y fabricación", items: ["Partes de trabajo", "Prevención de riesgos laborales", "Turnos y cuadrantes", "Documentación de pedidos"] },
+      { title: "Servicios", items: ["Agenda y citas", "Inscripciones", "Informes a terceros", "Contratos temporales"] },
+    ],
+  },
+  start: {
+    eyebrow: "Cómo empezamos",
+    title: "Cuatro pasos, sin sorpresas",
+    steps: [
+      { title: "Llamada de 15 minutos", text: "Nos cuentas tu caso y te decimos con franqueza si encajamos." },
+      { title: "Diagnóstico", text: "Una reunión de 45 minutos, gratuita. Vemos tu situación y tus tareas repetitivas." },
+      { title: "Puesta en marcha", text: "Cargamos la plantilla, configuramos tu convenio y formamos a tu equipo." },
+      { title: "Revisión mensual", text: "Cada mes revisamos contigo la situación para que todo siga al día." },
+    ],
+    pilot: "¿Prefieres probar antes? Puedes empezar con un piloto de 90 días con objetivos firmados.",
+  },
+  pricing: {
+    eyebrow: "Cómo trabajamos",
+    title: "Cómo trabajamos y cuánto cuesta",
+    intro: "Sin tarifas escondidas y sin cobro por horas. Te explicamos cómo se calcula tu precio.",
+    compare: {
+      title: "No es un desarrollo a medida. Tampoco un programa rígido.",
+      cols: [
+        {
+          title: "No es un desarrollo a medida carísimo.",
+          text: "El 80 % de Iparra ya está hecho y probado. Trabajamos con un catálogo de piezas: módulos de la app y automatizaciones con precio cerrado y plazo en semanas. Nunca cobramos por horas.",
+        },
+        {
+          title: "No es un programa genérico.",
+          text: "El 20 % restante es vuestro: vuestro convenio, vuestros procesos, vuestra pantalla con vuestro nombre. Y cada mes revisamos vuestra situación para que las respuestas sigan siendo las correctas.",
+        },
+      ],
+      quote: "El 80 % ya está hecho. El 20 % que falta es vuestro.",
+    },
+    formula: {
+      title: "Así se calcula tu precio",
+      intro: "Tres piezas que se suman. Solo pagas las que usas.",
+      pieces: [
+        {
+          title: "Implantación",
+          tag: "Pago único",
+          text: "Incluye el cuestionario de situación, la carga de la plantilla, la configuración del convenio, tu pantalla con tu marca y la formación.",
+        },
+        {
+          title: "Cuota mensual",
+          tag: "Cada mes",
+          text: "Depende de dos cosas: el plan que elijas y el tamaño de tu plantilla.",
+        },
+        {
+          title: "Automatizaciones",
+          tag: "Opcionales",
+          text: "También se contratan sin la app. Cada una con precio cerrado de catálogo y un pequeño mantenimiento mensual.",
+        },
+      ],
+    },
+    plans: {
+      title: "La cuota: el plan",
+      intro: "Cada plan incluye todo lo del anterior.",
+      items: [
+        { name: "Esencial", lead: "Ver y anticiparse", features: ["Panel con semáforo y alertas", "Ficha de cada persona", "Normativa y cumplimiento", "Informes"] },
+        { name: "Avanzado", lead: "Actuar ante cada incidencia", features: ["Todo lo de Esencial", "Asistente de incidencias", "Expedientes con plazos legales", "Documentos listos para firmar"] },
+        { name: "Integral", lead: "Decidir con datos", features: ["Todo lo de Avanzado", "Simulador de decisiones", "Analítica de plantilla", "Varios centros de trabajo"] },
+      ],
+      included: "Incluye",
+    },
+    size: {
+      title: "La cuota: el tamaño",
+      text: "El número de personas de tu plantilla. Con más personas hay más situaciones que seguir cada mes.",
+    },
+    tiers: {
+      title: "Automatizaciones: tres niveles",
+      items: [
+        { name: "Estándar", time: "1-2 semanas", text: "Funcionan sobre tus herramientas de siempre. Por ejemplo, el resumen del correo o los recordatorios." },
+        { name: "Conectada", time: "3-5 semanas", text: "Conectan varias herramientas entre sí. Por ejemplo, los partes de trabajo digitales o las carpetas por cliente." },
+        { name: "Integración", time: "6-10 semanas", text: "Se integran con tu ERP o con tu programa de nóminas." },
+      ],
+      note: "Cada automatización tiene precio cerrado de catálogo y un pequeño mantenimiento mensual.",
+      timeLabel: "En marcha en",
+    },
+    quoteLine:
+      "Te damos el precio cerrado en 48 horas después de una reunión de diagnóstico de 45 minutos, gratuita y sin compromiso.",
+    payment: {
+      title: "Tú eliges cómo pagar",
+      items: [
+        { title: "Pago inicial y cuota", text: "La opción más habitual." },
+        { title: "Sin pago inicial", text: "La implantación se reparte en cuotas." },
+        { title: "Por fases", text: "Cada parte se paga cuando la vas a usar." },
+        { title: "Piloto de 90 días", text: "Con objetivos firmados. Si no se cumplen, no hay contrato anual." },
+      ],
+      grants:
+        "Algunas ayudas públicas a la digitalización (SPRI, Diputación Foral de Gipuzkoa) pueden financiar parte de la implantación. Te ayudamos a ver si tu empresa encaja.",
+    },
+  },
+  roi: {
+    title: "¿Cuánto te puede ahorrar?",
+    intro: "Dos ejemplos con el cálculo a la vista. Todo son horas que tu equipo recupera.",
+    examples: {
+      services: "Ejemplo 1 · Empresa de servicios de 10 personas",
+      workshop: "Ejemplo 2 · Taller industrial de 50 personas",
+    },
+    tasks: {
+      mail: "Correo ordenado y resumido",
+      staffReports: "Informes de personal automáticos",
+      workOrders: "Partes de trabajo sin pasar a mano",
+      orderDocs: "Documentación de pedidos ordenada",
+      managementMail: "Correo de dirección resumido",
+    },
+    chartLabel: "Horas a la semana por tarea",
+    hoursShort: "h",
+    weeks: "semanas",
+    total: "Total",
+    perWeek: "h/semana",
+    perYear: "al año",
+    payback: "En casos como este, la inversión suele recuperarse en menos de un año.",
+    notes: {
+      ine: "Coste por hora: 26 €, según el coste laboral por hora efectiva del INE (26,18 €, 2.º trimestre de 2026).",
+      ineLink: "Fuente: INE, Encuesta Trimestral de Coste Laboral",
+      management: "40 €/h para dirección: estimación prudente.",
+      orientative: "Son ejemplos orientativos: en el diagnóstico los calculamos con tus horas reales.",
+    },
+  },
+  calc: {
+    title: "Haz tu cálculo",
+    intro: "Mueve los controles. Ningún dato sale de esta página ni se guarda.",
+    hours: "Horas a la semana que se van en tareas repetitivas",
+    rate: "Coste por hora",
+    result: "Ahorro estimado",
+    perYear: "al año",
+    weeks: "semanas",
+    cta: "Quiero el cálculo con mis datos",
+  },
+  cta: {
+    text: "¿Quieres saber cuánto sería en tu empresa? Escríbenos o llámanos, sin compromiso.",
+    write: "Escríbenos",
+    callMaider: "Llama a Maider",
+    callJoaquin: "Llama a Joaquin",
+    office: "O llama a la oficina de Jakin ({phoneOffice}) y pide que te pasen con Mª Jose Rodriguez.",
+    mailSubject: "Quiero saber el precio para mi empresa",
+  },
+  team: {
+    eyebrow: "Quiénes somos",
+    title: "Personas que conocen la empresa de la zona",
+    intro: "Derecho laboral, economía y tecnología en el mismo equipo.",
+    people: [
+      {
+        initials: "MJR",
+        name: "Maria Jose Rodriguez",
+        role: "Socia de la asesoría Jakin",
+        text: "Más de 20 años al lado de empresas de la zona. Colabora con Iparra Laboral desde la asesoría Jakin.",
+      },
+      {
+        initials: "MA",
+        name: "Maider Artano",
+        role: "Iparra Laboral",
+        text: "Graduada en Economía, con un máster en Auditoría y otro en Gestión Laboral y Dirección de Empresas. Experiencia previa en KPMG.",
+      },
+      {
+        initials: "JM",
+        name: "Joaquin Martin",
+        role: "Iparra Laboral",
+        text: "Doble titulación en ADE e Ingeniería Informática y máster en Banca y Regulación Financiera. Experiencia previa en PwC.",
+      },
+    ],
+  },
+  trust: {
+    eyebrow: "Confianza y datos",
+    title: "Tus datos, bien cuidados",
+    items: [
+      { title: "Protección de datos desde el diseño", text: "Iparra se diseña conforme al RGPD: solo se tratan los datos necesarios para cada función." },
+      { title: "Encargo de tratamiento firmado", text: "Firmamos con cada cliente el contrato de encargo de tratamiento que exige el RGPD." },
+      { title: "Datos alojados en la UE", text: "Los datos de tu empresa se guardan en servidores situados en la Unión Europea." },
+      { title: "Personas reales detrás", text: "Detrás de cada respuesta hay personas que conocen tu convenio. Si tienes una duda, nos llamas." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contacto",
+    title: "Hablemos 15 minutos",
+    intro: "Cuéntanos tu caso y buscamos un hueco para una llamada. Sin compromiso.",
+    form: {
+      name: "Nombre",
+      company: "Empresa",
+      size: "Número aproximado de personas",
+      sizePlaceholder: "Elige una opción",
+      sizeOptions: ["Menos de 10", "10-49", "50-249", "250 o más"],
+      phone: "Teléfono",
+      email: "Correo electrónico",
+      message: "Mensaje",
+      messageHint: "Qué te gustaría resolver",
+      optional: "opcional",
+      contactHint: "Déjanos al menos un teléfono o un correo.",
+      privacyBefore: "He leído y acepto la ",
+      privacyLink: "política de privacidad",
+      privacyAfter: ".",
+      firstLayer:
+        "Responsable: Iparra Laboral. Finalidad: responder a tu solicitud. No cedemos tus datos. Puedes ejercer tus derechos de acceso, rectificación y supresión como se explica en la política de privacidad.",
+      submit: "Enviar",
+      sending: "Enviando…",
+      errors: {
+        name: "Escribe tu nombre.",
+        company: "Escribe el nombre de tu empresa.",
+        contact: "Déjanos un teléfono o un correo.",
+        email: "Revisa el correo: no parece válido.",
+        phone: "Revisa el teléfono: no parece válido.",
+        privacy: "Para enviarlo, acepta la política de privacidad.",
+        send: "No se ha podido enviar. Escríbenos a {email} o llámanos.",
+        summary: "Revisa los campos marcados.",
+      },
+      success: "Gracias. Hemos recibido tu mensaje y te contactaremos pronto.",
+      successMailto: "Se ha abierto tu programa de correo con el mensaje preparado. Solo falta enviarlo.",
+      mailSubject: "Solicitud de reunión desde la web",
+    },
+    direct: "Si lo prefieres, llámanos o escríbenos",
+    phones: "Teléfonos",
+    email: "Correo",
+    office: "Oficina de Jakin",
+    officeNote: "Pide que te pasen con Mª Jose Rodriguez.",
+  },
+  footer: {
+    tagline: "La normativa laboral, aplicada a la situación real de tu empresa.",
+    legalNotice: "Aviso legal",
+    privacy: "Política de privacidad",
+    cookies: "Política de cookies",
+    rights: "© 2026 Iparra Laboral",
+    languages: "Idiomas",
+    demoNote: "Los vídeos muestran una demo con datos ficticios.",
+    back: "Volver al inicio",
+  },
+  legal: {
+    updated: "Última actualización: diciembre de 2026",
+    /** Aviso sobre el idioma del texto legal (vacío si no hace falta). */
+    languageNote: "",
+    notice: {
+      title: "Aviso legal",
+      sections: [
+        {
+          h: "1. Datos identificativos",
+          p: [
+            "En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de este sitio web:",
+          ],
+          list: [
+            "Titular: [PENDIENTE: titular]",
+            "NIF: [PENDIENTE: NIF]",
+            "Domicilio: [PENDIENTE: domicilio]",
+            "Datos registrales: [PENDIENTE: inscripción registral, si procede]",
+            "Correo electrónico: {email}",
+            "Teléfonos: {phoneMaider} · {phoneJoaquin}",
+          ],
+        },
+        {
+          h: "2. Objeto",
+          p: [
+            "Este sitio web informa sobre Iparra Laboral, una plataforma de gestión laboral, y sobre los servicios de automatización que ofrecemos a empresas. Su uso atribuye la condición de usuario e implica aceptar este aviso legal.",
+          ],
+        },
+        {
+          h: "3. Condiciones de uso",
+          p: [
+            "El usuario se compromete a usar el sitio de forma lícita, sin dañar su funcionamiento ni los derechos de terceros. Los datos que facilite en el formulario de contacto deben ser veraces.",
+          ],
+        },
+        {
+          h: "4. Propiedad intelectual e industrial",
+          p: [
+            "Los textos, el diseño, el logotipo, los vídeos y el resto de contenidos de este sitio pertenecen a su titular o se usan con autorización. No se permite su reproducción, distribución o transformación sin permiso expreso.",
+            "Los vídeos muestran una demo con datos ficticios. Cualquier parecido con empresas o personas reales es casual.",
+          ],
+        },
+        {
+          h: "5. Responsabilidad",
+          p: [
+            "Los contenidos de este sitio son informativos y no constituyen asesoramiento jurídico. Los ejemplos de ahorro y la calculadora son orientativos y no suponen una oferta ni un compromiso de resultado.",
+            "El titular no se hace responsable de los daños derivados de un uso indebido del sitio ni de interrupciones técnicas ajenas a su control.",
+          ],
+        },
+        {
+          h: "6. Enlaces externos",
+          p: [
+            "El sitio puede contener enlaces a páginas de terceros, como el Instituto Nacional de Estadística. El titular no controla esos contenidos ni responde de ellos.",
+          ],
+        },
+        {
+          h: "7. Legislación aplicable y jurisdicción",
+          p: [
+            "Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la ley. [PENDIENTE: fuero, si se desea fijar uno]",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      title: "Política de privacidad",
+      sections: [
+        {
+          h: "1. Responsable del tratamiento",
+          p: ["El responsable del tratamiento de los datos que nos facilitas a través de este sitio web es:"],
+          list: [
+            "Titular: [PENDIENTE: titular]",
+            "NIF: [PENDIENTE: NIF]",
+            "Domicilio: [PENDIENTE: domicilio]",
+            "Correo electrónico: {email}",
+          ],
+        },
+        {
+          h: "2. Qué datos tratamos",
+          p: [
+            "Los que escribes en el formulario de contacto: nombre, empresa, número aproximado de personas, teléfono, correo electrónico y mensaje. Si nos escribes o nos llamas directamente, los datos de esa comunicación.",
+            "Este sitio no usa herramientas de analítica ni de publicidad y no crea perfiles.",
+          ],
+        },
+        {
+          h: "3. Para qué los usamos",
+          p: [
+            "Para responder a tu solicitud, organizar la reunión que nos pides y, si lo solicitas, enviarte información sobre nuestros servicios. No tomamos decisiones automatizadas con tus datos.",
+          ],
+        },
+        {
+          h: "4. Base jurídica",
+          p: [
+            "Tu consentimiento, que das al marcar la casilla del formulario (artículo 6.1.a del RGPD), y la aplicación de medidas precontractuales a petición tuya (artículo 6.1.b del RGPD). Puedes retirar tu consentimiento cuando quieras, sin que afecte a lo tratado antes.",
+          ],
+        },
+        {
+          h: "5. Cuánto tiempo los conservamos",
+          p: [
+            "El tiempo necesario para atender tu solicitud. Si después no hay relación comercial, los suprimimos, salvo que debamos conservarlos durante los plazos que fija la ley. [PENDIENTE: confirmar plazo concreto]",
+          ],
+        },
+        {
+          h: "6. Destinatarios",
+          p: [
+            "No cedemos tus datos a terceros, salvo obligación legal. Los proveedores que nos prestan servicios técnicos (alojamiento web, envío del formulario y correo electrónico) actúan como encargados del tratamiento, con contrato y garantías.",
+            "[PENDIENTE: nombre del alojamiento, del servicio de formularios y del correo; y, si alguno está fuera del Espacio Económico Europeo, las garantías de la transferencia internacional]",
+          ],
+        },
+        {
+          h: "7. Tus derechos",
+          p: [
+            "Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {email}, indicando qué derecho ejerces y acreditando tu identidad.",
+            "Si consideras que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).",
+          ],
+        },
+        {
+          h: "8. Datos de los clientes en la app",
+          p: [
+            "Los datos laborales que una empresa cliente gestiona en Iparra no se tratan en este sitio web. Se rigen por el contrato de encargo de tratamiento que firmamos con cada cliente.",
+          ],
+        },
+      ],
+    },
+    cookies: {
+      title: "Política de cookies",
+      sections: [
+        {
+          h: "1. Qué son las cookies",
+          p: ["Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita."],
+        },
+        {
+          h: "2. Cookies que usa este sitio",
+          p: [
+            "Este sitio no usa cookies de análisis, de publicidad ni de terceros. Las tipografías y los vídeos se sirven desde el propio sitio, sin servicios externos.",
+            "Por eso no te mostramos un aviso de cookies: no instalamos ninguna que requiera tu consentimiento. Si en el futuro hiciera falta alguna cookie técnica, imprescindible para el funcionamiento del sitio, la indicaríamos aquí.",
+            "[PENDIENTE: revisar si el alojamiento definitivo instala alguna cookie técnica]",
+          ],
+        },
+        {
+          h: "3. Cómo gestionarlas",
+          p: [
+            "Puedes ver y borrar las cookies desde la configuración de tu navegador. Si en el futuro se incorporara alguna herramienta de analítica, solo se activaría después de que la aceptaras en un aviso.",
+          ],
+        },
+        {
+          h: "4. Cambios",
+          p: ["Si cambia el uso de cookies, actualizaremos esta política y la fecha de revisión."],
+        },
+      ],
+    },
+  },
+};
+
+type LegalSection = { h: string; p: string[]; list?: string[] };
+export type Messages = Omit<typeof es, "legal"> & {
+  legal: {
+    updated: string;
+    languageNote: string;
+    notice: { title: string; sections: LegalSection[] };
+    privacy: { title: string; sections: LegalSection[] };
+    cookies: { title: string; sections: LegalSection[] };
+  };
+};
