@@ -276,7 +276,7 @@ export const en: Messages = {
     write: "Write to us",
     callMaider: "Call Maider",
     callJoaquin: "Call Joaquin",
-    office: "Or call the Jakin office ({phoneOffice}) and ask for Mª Jose Rodriguez.",
+    writeAdvisor: "Email Maria Jose",
     mailSubject: "I'd like to know the price for my company",
   },
   team: {
@@ -354,8 +354,8 @@ export const en: Messages = {
     direct: "If you prefer, call us or write to us",
     phones: "Phones",
     email: "Email",
-    office: "Jakin office",
-    officeNote: "Ask for Mª Jose Rodriguez.",
+    advisor: "Maria Jose Rodriguez (Jakin)",
+    writeAdvisor: "Email Maria Jose",
   },
   footer: {
     tagline: "Employment law, applied to your company's real situation.",

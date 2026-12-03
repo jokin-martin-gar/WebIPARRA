@@ -294,7 +294,7 @@ export const eu: Messages = {
     write: "Idatzi iezaguzu",
     callMaider: "Deitu Maiderri",
     callJoaquin: "Deitu Joaquini",
-    office: "Edo deitu Jakineko bulegora ({phoneOffice}) eta eskatu Mª Jose Rodriguezekin hitz egitea.",
+    writeAdvisor: "Idatzi Maria Joseri", // REVISAR EUSKERA (nativo)
     mailSubject: "Nire enpresarako prezioa jakin nahi dut",
   },
   // REVISAR EUSKERA (nativo)
@@ -375,8 +375,8 @@ export const eu: Messages = {
     direct: "Nahiago baduzu, deitu edo idatzi iezaguzu",
     phones: "Telefonoak",
     email: "Helbide elektronikoa",
-    office: "Jakineko bulegoa",
-    officeNote: "Eskatu Mª Jose Rodriguezekin hitz egitea.",
+    advisor: "Maria Jose Rodriguez (Jakin)",
+    writeAdvisor: "Idatzi Maria Joseri", // REVISAR EUSKERA (nativo)
   },
   // REVISAR EUSKERA (nativo)
   footer: {

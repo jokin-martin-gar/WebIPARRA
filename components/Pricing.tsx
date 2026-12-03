@@ -22,7 +22,7 @@ import { Roi } from "./Roi";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { home, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
-import { fill, ids, mailto } from "@/lib/text";
+import { ids, mailto } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 function SubHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
@@ -206,7 +206,7 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
       <div className="bg-navy py-14 text-white md:py-16">
         <div className="container text-center">
           <p className="mx-auto max-w-2xl text-xl font-semibold leading-snug md:text-2xl">{t.cta.text}</p>
-          <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
+          <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <a href={mailto(t.cta.mailSubject)} className="btn min-h-[56px] bg-copper text-base text-white hover:bg-copper-dark">
               <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
               {t.cta.write}
@@ -219,20 +219,13 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
               <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
               {t.cta.callJoaquin}
             </a>
+            <a href={site.advisor.mailto} className="btn min-h-[56px] border border-white/30 text-base text-white hover:bg-white/10">
+              <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
+              {t.cta.writeAdvisor}
+            </a>
           </div>
           <p className="mt-6 text-sm text-white/75">
-            {fill(t.cta.office)
-              .split(site.office.display)
-              .flatMap((part, i) =>
-                i === 0
-                  ? [part]
-                  : [
-                      <a key="tel" href={`tel:${site.office.tel}`} className="whitespace-nowrap text-white underline underline-offset-2">
-                        {site.office.display}
-                      </a>,
-                      part,
-                    ],
-              )}
+            {site.advisor.name} ({site.advisor.firm}) · {site.advisor.email}
           </p>
         </div>
       </div>

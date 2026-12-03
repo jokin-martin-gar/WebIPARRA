@@ -12,7 +12,13 @@ export const site = {
     { id: "maider", name: "Maider Artano", display: "+34 630 64 84 57", tel: "+34630648457" },
     { id: "joaquin", name: "Joaquin Martin", display: "+34 609 13 14 84", tel: "+34609131484" },
   ],
-  office: { name: "Jakin", display: "943 51 96 88", tel: "+34943519688", contact: "Mª Jose Rodriguez" },
+  /** Maria Jose Rodriguez (asesoría Jakin): solo por correo. */
+  advisor: {
+    name: "Maria Jose Rodriguez",
+    firm: "Jakin",
+    email: "mjrodriguez@asegi.com",
+    mailto: `mailto:mjrodriguez@asegi.com?subject=${encodeURIComponent("Consulta sobre Iparra Laboral")}`,
+  },
   /** Servicio de formularios (Formspree o similar). Sin variable, el formulario abre el correo. */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
   /** URL ficticia que se ve en el marco del vídeo. */

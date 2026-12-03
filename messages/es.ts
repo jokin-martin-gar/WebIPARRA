@@ -2,7 +2,7 @@
  * TEXTOS EN CASTELLANO (idioma por defecto).
  * eu.ts y en.ts tienen exactamente la misma estructura: TypeScript no deja compilar si falta una clave.
  *
- * Marcadores que se rellenan desde lib/site.ts: {email} {phoneMaider} {phoneJoaquin} {phoneOffice}
+ * Marcadores que se rellenan desde lib/site.ts: {email} {phoneMaider} {phoneJoaquin}
  * REGLA DE PRECIOS: aquí no puede aparecer ninguna cifra de la tarifa de Iparra.
  */
 export const es = {
@@ -278,7 +278,7 @@ export const es = {
     write: "Escríbenos",
     callMaider: "Llama a Maider",
     callJoaquin: "Llama a Joaquin",
-    office: "O llama a la oficina de Jakin ({phoneOffice}) y pide que te pasen con Mª Jose Rodriguez.",
+    writeAdvisor: "Escribe a Maria Jose",
     mailSubject: "Quiero saber el precio para mi empresa",
   },
   team: {
@@ -356,8 +356,8 @@ export const es = {
     direct: "Si lo prefieres, llámanos o escríbenos",
     phones: "Teléfonos",
     email: "Correo",
-    office: "Oficina de Jakin",
-    officeNote: "Pide que te pasen con Mª Jose Rodriguez.",
+    advisor: "Maria Jose Rodriguez (Jakin)",
+    writeAdvisor: "Escribe a Maria Jose",
   },
   footer: {
     tagline: "La normativa laboral, aplicada a la situación real de tu empresa.",
