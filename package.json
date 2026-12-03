@@ -11,6 +11,7 @@
     "logo": "tsx scripts/build-logo.ts",
     "record": "tsx scripts/record-demo.ts",
     "encode": "tsx scripts/encode-videos.ts",
+    "og": "tsx scripts/build-og.ts",
     "check:prices": "tsx scripts/check-prices.ts"
   },
   "dependencies": {

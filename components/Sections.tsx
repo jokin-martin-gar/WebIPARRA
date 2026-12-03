@@ -22,6 +22,7 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
+import { preload } from "react-dom";
 import { DemoStill, DemoVideo } from "./DemoVideo";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import type { Lang } from "@/lib/i18n";
@@ -33,6 +34,8 @@ type P = { t: Messages; lang: Lang };
 
 export function Hero({ t, lang }: P) {
   const base = home(lang);
+  // El poster del vídeo principal es lo más grande de la primera pantalla: que se descargue cuanto antes.
+  preload("/videos/demo-poster.webp", { as: "image", fetchPriority: "high" });
   return (
     <section className="relative overflow-hidden border-b border-line bg-white" aria-labelledby="hero-title">
       <div className="container grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">

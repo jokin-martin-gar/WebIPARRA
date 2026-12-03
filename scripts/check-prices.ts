@@ -1,0 +1,50 @@
+/**
+ * CONTROL DE PRECIOS: la web no puede mostrar ninguna cifra de la tarifa de Iparra.
+ *
+ *   npm run check:prices
+ *
+ * Busca «€» (y "euro") en app/, components/, lib/ y messages/. Solo se permiten en las
+ * líneas de la lista ALLOWED (coste por hora del INE, ejemplos de ahorro y calculadora).
+ * Si aparece uno nuevo, revísalo: si es un ahorro del cliente, añádelo a la lista; si es
+ * una tarifa nuestra, quítalo de la web.
+ */
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const ROOT = join(__dirname, "..");
+const DIRS = ["app", "components", "lib", "messages"];
+
+/** Fragmentos de línea permitidos (todos son ahorro del cliente o coste por hora). */
+const ALLOWED = [
+  /from "@\/lib\/format"/,
+  /\{eur\(/,
+  /export function (eur|rate)/,
+  /return lang === "en" \? `€/,
+  /"4\.784 €"/,
+  /26,18 €/,
+  /€26\.18/,
+  /(ine|management): "/,
+];
+
+const files = (dir: string): string[] =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? files(p) : /\.(tsx?|css|mjs)$/.test(f) ? [p] : [];
+  });
+
+const hits: string[] = [];
+for (const f of DIRS.flatMap((d) => files(join(ROOT, d)))) {
+  readFileSync(f, "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      if (!/€|\beuros?\b/i.test(line)) return;
+      if (ALLOWED.some((re) => re.test(line))) return;
+      hits.push(`${relative(ROOT, f)}:${i + 1}  ${line.trim()}`);
+    });
+}
+
+if (hits.length) {
+  console.error("Revisa estas cifras en euros (¿son tarifa de Iparra?):\n" + hits.join("\n"));
+  process.exit(1);
+}
+console.log("Control de precios: OK. Solo aparecen el coste por hora, los ejemplos de ahorro y la calculadora.");

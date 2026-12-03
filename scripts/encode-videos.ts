@@ -72,4 +72,15 @@ const jobs: Job[] = [
 ];
 
 for (const j of jobs) encode(j);
+
+/**
+ * Capturas fijas para los módulos sin clip (panel y normativa), en segundos de la grabación en bruto.
+ * Si regrabas y cambia el ritmo del recorrido, revisa estos tiempos: el panel debe verse arriba del
+ * todo con el semáforo, y la normativa con el porcentaje de cumplimiento.
+ */
+const STILLS: Record<string, number> = { "still-panel": 10, "still-normativa": 60.5 };
+for (const [name, t] of Object.entries(STILLS)) {
+  ff(["-ss", String(t), "-i", SRC, "-frames:v", "1", "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "80", join(OUT, `${name}.webp`)]);
+  console.log(`  ${`${name}.webp`.padEnd(24)} ${(statSync(join(OUT, `${name}.webp`)).size / 1024).toFixed(0)} KB`);
+}
 console.log("Hecho. Los posters (WebP) los genera npm run record.");
