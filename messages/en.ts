@@ -157,7 +157,6 @@ export const en: Messages = {
       { title: "Set-up", text: "We load your workforce, configure your collective agreement and train your team." },
       { title: "Monthly review", text: "Every month we review the situation with you so everything stays up to date." },
     ],
-    pilot: "Would you rather try first? You can start with a 90-day pilot with signed objectives.",
   },
   pricing: {
     eyebrow: "How we work",
@@ -229,10 +228,9 @@ export const en: Messages = {
         { title: "Upfront payment and fee", text: "The most common option." },
         { title: "No upfront payment", text: "The set-up is spread over the monthly fees." },
         { title: "In phases", text: "Each part is paid when you start using it." },
-        { title: "90-day pilot", text: "With signed objectives. If they are not met, there is no annual contract." },
+        { title: "With public grants", text: "Part of the set-up may be subsidised." },
       ],
-      grants:
-        "Some public digitalisation grants (SPRI, Provincial Council of Gipuzkoa) may fund part of the set-up. We help you check whether your company qualifies.",
+      grantsLink: "See the grants",
     },
   },
   roi: {

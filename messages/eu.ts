@@ -169,7 +169,6 @@ export const eu: Messages = {
       { title: "Martxan jartzea", text: "Langileak kargatzen ditugu, zure hitzarmena konfiguratzen dugu eta zure taldea prestatzen dugu." },
       { title: "Hileko berrikuspena", text: "Hilero zurekin berrikusten dugu egoera, dena egunean egon dadin." },
     ],
-    pilot: "Lehenik probatu nahi duzu? 90 eguneko pilotu batekin has zaitezke, helburu sinatuekin.",
   },
   // REVISAR EUSKERA (nativo)
   pricing: {
@@ -242,10 +241,11 @@ export const eu: Messages = {
         { title: "Hasierako ordainketa eta kuota", text: "Aukera ohikoena." },
         { title: "Hasierako ordainketarik gabe", text: "Ezarpena kuotetan banatzen da." },
         { title: "Faseka", text: "Zati bakoitza erabiltzen hasten zarenean ordaintzen da." },
-        { title: "90 eguneko pilotua", text: "Helburu sinatuekin. Betetzen ez badira, ez dago urteko kontraturik." },
+        // REVISAR EUSKERA (nativo)
+        { title: "Laguntza publikoekin", text: "Ezarpenaren zati bat diruz lagundua izan daiteke." },
       ],
-      grants:
-        "Digitalizaziorako laguntza publiko batzuek (SPRI, Gipuzkoako Foru Aldundia) ezarpenaren zati bat finantza dezakete. Zure enpresa egokitzen den ikusten laguntzen dizugu.",
+      // REVISAR EUSKERA (nativo)
+      grantsLink: "Ikusi laguntzak",
     },
   },
   // REVISAR EUSKERA (nativo)

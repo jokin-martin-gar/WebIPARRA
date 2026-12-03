@@ -158,7 +158,6 @@ export const es = {
       { title: "Puesta en marcha", text: "Cargamos la plantilla, configuramos tu convenio y formamos a tu equipo." },
       { title: "Revisión mensual", text: "Cada mes revisamos contigo la situación para que todo siga al día." },
     ],
-    pilot: "¿Prefieres probar antes? Puedes empezar con un piloto de 90 días con objetivos firmados.",
   },
   pricing: {
     eyebrow: "Cómo trabajamos",
@@ -231,10 +230,9 @@ export const es = {
         { title: "Pago inicial y cuota", text: "La opción más habitual." },
         { title: "Sin pago inicial", text: "La implantación se reparte en cuotas." },
         { title: "Por fases", text: "Cada parte se paga cuando la vas a usar." },
-        { title: "Piloto de 90 días", text: "Con objetivos firmados. Si no se cumplen, no hay contrato anual." },
+        { title: "Con ayudas públicas", text: "Parte de la implantación puede estar subvencionada." },
       ],
-      grants:
-        "Algunas ayudas públicas a la digitalización (SPRI, Diputación Foral de Gipuzkoa) pueden financiar parte de la implantación. Te ayudamos a ver si tu empresa encaja.",
+      grantsLink: "Ver las ayudas",
     },
   },
   roi: {

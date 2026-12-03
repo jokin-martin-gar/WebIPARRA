@@ -8,7 +8,6 @@ import {
   FileText,
   FolderInput,
   Gavel,
-  Handshake,
   Inbox,
   Phone,
   RefreshCw,
@@ -263,10 +262,6 @@ export function Start({ t }: P) {
             );
           })}
         </ol>
-        <p className="mt-10 flex items-start gap-3 rounded-lg border border-copper/25 bg-copper-soft/50 p-4 text-[0.975rem] text-ink md:items-center" data-reveal>
-          <Handshake size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-copper md:mt-0" aria-hidden="true" />
-          {t.start.pilot}
-        </p>
       </div>
     </section>
   );

@@ -19,6 +19,7 @@ export const ids = {
   modules: "modulos",
   automations: "automatizaciones",
   pricing: "como-trabajamos",
+  grants: "ayudas",
   about: "quienes-somos",
   contact: "contacto",
 } as const;

@@ -1,12 +1,13 @@
 import {
+  ArrowRight,
   Blocks,
   CalendarDays,
   Check,
   Clock,
   CreditCard,
   Fingerprint,
-  FlaskConical,
   Info,
+  Landmark,
   Layers,
   Mail,
   Phone,
@@ -39,7 +40,7 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
   const p = t.pricing;
   const contactHref = `${home(lang)}#${ids.contact}`;
   const pieceIcons = [Wrench, CalendarDays, Workflow];
-  const payIcons = [CreditCard, Wallet, Layers, FlaskConical];
+  const payIcons = [CreditCard, Wallet, Layers, Landmark];
   const [maider, joaquin] = site.phones;
 
   return (
@@ -175,11 +176,16 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
                   <Icon size={20} strokeWidth={1.5} className="text-navy" aria-hidden="true" />
                   <p className="mt-3 font-semibold text-navy">{it.title}</p>
                   <p className="mt-1 text-[0.925rem] text-muted">{it.text}</p>
+                  {i === p.payment.items.length - 1 && (
+                    <a href={`${home(lang)}#${ids.grants}`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
+                      {p.payment.grantsLink}
+                      <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  )}
                 </li>
               );
             })}
           </ul>
-          <p className="mt-5 max-w-3xl text-sm text-muted">{p.payment.grants}</p>
         </div>
 
         {/* 6.4 · Ejemplos de ahorro */}
