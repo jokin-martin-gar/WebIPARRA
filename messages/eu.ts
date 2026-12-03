@@ -134,6 +134,37 @@ export const eu: Messages = {
     ],
   },
   // REVISAR EUSKERA (nativo)
+  pieces: {
+    eyebrow: "Piezaka",
+    title: "Aukeratu behar duzuna bakarrik",
+    intro: "Ez duzu dena kontratatu beharrik. Txostenak bakarrik har ditzakezu, zeregin bat automatizatu edo dena batera.",
+    diagramLabel: "Iparraren hiru pieza-familiak",
+    combosTitle: "Konbinatzeko hiru modu",
+    combos: {
+      reports: { quote: "«Txostenak bakarrik nahi ditut»", text: "Txostenen familia bakarrik." },
+      mailOrders: { quote: "«Posta eta parteak kendu nahi ditut gainetik»", text: "Bi automatizazio, aplikaziorik gabe." },
+      all: { quote: "«Dena nahi dut»", text: "Aplikazio osoa, txostenak eta automatizazioak." },
+    },
+    chosen: "Aukeratutako piezak",
+    closing: "Pieza batekin hasten zara eta nahi duzunean gehitzen dituzu besteak. Programaz aldatu gabe.",
+    config: {
+      title: "Osatu zure Iparra",
+      intro: "Markatu interesatzen zaizkizun piezak eta ikusi zer egokitzen zaizun. Ez da ezer gordetzen eta ez da orri honetatik ateratzen.",
+      panelTitle: "Zure Iparra",
+      empty: "Oraindik ez duzu piezarik aukeratu.",
+      plan: "Honekin {plan} plana egokitzen zaizu.",
+      autoOnly: "Automatizazioak bakarrik, aplikaziorik gabe.",
+      autoOne: "Automatizazio 1:",
+      autoMany: "{n} automatizazio:",
+      tierLabel: "maila",
+      cta: "Eskatu konbinazio honen prezioa",
+      reset: "Ezabatu hautaketa",
+      mailSubject: "Nire konbinaziorako prezioa",
+      mailIntro: "Kaixo. Konbinazio honen prezioa jakin nahiko nuke:",
+      noPrice: "Hemen ez dago preziorik: diagnostikoaren ondoren ematen dizugu, itxita.",
+    },
+  },
+  // REVISAR EUSKERA (nativo)
   automations: {
     eyebrow: "Automatizazioak",
     title: "Neurrira egindako automatizazioak",

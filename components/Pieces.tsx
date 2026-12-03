@@ -1,0 +1,94 @@
+import { Plus } from "lucide-react";
+import { Configurator } from "./Configurator";
+import { familyStyle } from "./familyStyle";
+import { SectionHead } from "./ui";
+import type { Lang } from "@/lib/i18n";
+import { combos, diagramPieces, families } from "@/lib/pieces";
+import type { Messages } from "@/messages/es";
+
+/** «Elige solo lo que necesitas»: diagrama de piezas, ejemplos de combinación y configurador. */
+export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
+  const p = t.pieces;
+  return (
+    <section id="piezas" className="section" aria-labelledby="pieces-title">
+      <div className="container">
+        <SectionHead id="pieces-title" eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+
+        {/* Diagrama: siempre visible, sin interacción */}
+        <figure className="mt-8" aria-label={p.diagramLabel}>
+          <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+            {families.map((f, i) => {
+              const s = familyStyle[f.id];
+              return (
+                <div key={f.id} className="contents">
+                  {i > 0 && (
+                    <span className="flex items-center justify-center text-copper" aria-hidden="true">
+                      <Plus size={22} strokeWidth={1.75} />
+                    </span>
+                  )}
+                  <div className="card overflow-hidden" data-reveal>
+                    <p className={`flex items-center gap-2.5 px-4 py-3 font-semibold text-white ${s.bg}`}>
+                      <s.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                      {f.name[lang]}
+                    </p>
+                    <ul>
+                      {diagramPieces
+                        .filter((x) => x.family === f.id)
+                        .map((x) => (
+                          <li key={x.id} className="flex items-center gap-3 border-t border-line px-4 py-2.5 text-[0.95rem]">
+                            <span className={`h-5 w-1.5 shrink-0 rounded-sm ${s.bg}`} aria-hidden="true" />
+                            {x.name[lang]}
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </figure>
+
+        {/* Tres ejemplos de combinación */}
+        <h3 className="mt-12 text-[1.375rem] leading-snug md:text-2xl" data-reveal>
+          {p.combosTitle}
+        </h3>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {combos.map((c) => {
+            const names = diagramPieces.filter((x) => c.pieces.includes(x.id)).map((x) => x.name[lang]);
+            return (
+              <li key={c.id} className="card flex flex-col p-6" data-reveal>
+                <p className="font-semibold text-navy">{p.combos[c.id].quote}</p>
+                <p className="mt-1 text-[0.95rem] text-muted">{p.combos[c.id].text}</p>
+                <div className="mt-5 grid grid-cols-3 gap-2" role="img" aria-label={`${p.chosen}: ${names.join(", ")}`}>
+                  {families.map((f) => (
+                    <div key={f.id} className="space-y-1.5">
+                      <p className={`truncate font-mono text-[0.65rem] uppercase tracking-wide ${diagramPieces.some((x) => x.family === f.id && c.pieces.includes(x.id)) ? familyStyle[f.id].text : "text-muted/60"}`}>
+                        {f.name[lang]}
+                      </p>
+                      {diagramPieces
+                        .filter((x) => x.family === f.id)
+                        .map((x) => (
+                          <span key={x.id} className={`block h-2.5 rounded-sm ${c.pieces.includes(x.id) ? familyStyle[f.id].bg : "bg-line"}`} />
+                        ))}
+                    </div>
+                  ))}
+                </div>
+                {names.length <= 5 && (
+                  <p className="mt-4 border-t border-line pt-3 text-sm text-muted">{names.join(" · ")}</p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 border-l-2 border-copper pl-4 text-lg font-semibold text-navy" data-reveal>
+          {p.closing}
+        </p>
+
+        {/* Configurador */}
+        <div className="mt-12" data-reveal>
+          <Configurator t={p.config} lang={lang} />
+        </div>
+      </div>
+    </section>
+  );
+}

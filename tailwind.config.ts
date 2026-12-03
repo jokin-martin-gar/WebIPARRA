@@ -23,6 +23,7 @@ const config: Config = {
         line: "#E2E6EC",
         paper: "#F5F6F8",
         cream: "#F7F5F0",
+        steel: "#3F6496", // familia «Automatizaciones» en el diagrama de piezas
         ok: "#2E7550",
         warn: "#8C580C",
         bad: "#B23A35",

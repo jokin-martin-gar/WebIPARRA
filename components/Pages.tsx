@@ -4,6 +4,7 @@ import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 import { Grants } from "./Grants";
 import { Header } from "./Header";
+import { Pieces } from "./Pieces";
 import { Pricing } from "./Pricing";
 import { Reveal } from "./Reveal";
 import { Audience, Automations, Hero, How, Modules, Problem, Start, Team, Trust } from "./Sections";
@@ -34,6 +35,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Problem t={t} lang={lang} />
         <How t={t} lang={lang} />
         <Modules t={t} lang={lang} />
+        <Pieces t={t} lang={lang} />
         <Automations t={t} lang={lang} />
         <Audience t={t} lang={lang} />
         <Start t={t} lang={lang} />
