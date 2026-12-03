@@ -83,4 +83,7 @@ for (const [name, t] of Object.entries(STILLS)) {
   ff(["-ss", String(t), "-i", SRC, "-frames:v", "1", "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "80", join(OUT, `${name}.webp`)]);
   console.log(`  ${`${name}.webp`.padEnd(24)} ${(statSync(join(OUT, `${name}.webp`)).size / 1024).toFixed(0)} KB`);
 }
+// Poster del vídeo principal en 960 px para móvil (el de 1600 px lo genera npm run record).
+ff(["-i", join(OUT, "demo-poster.webp"), "-vf", "scale=960:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "72", join(OUT, "demo-poster-960.webp")]);
+console.log(`  ${"demo-poster-960.webp".padEnd(24)} ${(statSync(join(OUT, "demo-poster-960.webp")).size / 1024).toFixed(0)} KB`);
 console.log("Hecho. Los posters (WebP) los genera npm run record.");

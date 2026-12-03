@@ -23,7 +23,6 @@ import {
   Users,
   Workflow,
 } from "lucide-react";
-import { preload } from "react-dom";
 import { Compass } from "./Compass";
 import { DemoStill, DemoVideo } from "./DemoVideo";
 import { illustrations } from "./Illustrations";
@@ -37,8 +36,6 @@ type P = { t: Messages; lang: Lang };
 
 export function Hero({ t, lang }: P) {
   const base = home(lang);
-  // El poster del vídeo principal es lo más grande de la primera pantalla: que se descargue cuanto antes.
-  preload("/videos/demo-poster.webp", { as: "image", fetchPriority: "high" });
   return (
     <section className="relative overflow-hidden bg-white" aria-labelledby="hero-title">
       {/* Textura: rejilla fina que se desvanece hacia abajo y rosa de los vientos recortada en la esquina */}

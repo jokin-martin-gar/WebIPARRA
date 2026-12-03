@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 import { Grants } from "./Grants";
@@ -14,6 +15,9 @@ import { fill, legalSlugs, type LegalKey } from "@/lib/text";
 
 /** Documento HTML de cada idioma (cada idioma tiene su propio layout raíz para poner bien <html lang>). */
 export function Html({ lang, children }: { lang: Lang; children: ReactNode }) {
+  // Tipografías de la primera pantalla (titular 600 y texto 400): que se pidan a la vez que el CSS.
+  preload("/fonts/plex-sans-400.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/plex-sans-600.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={htmlLang[lang]}>
       <body>

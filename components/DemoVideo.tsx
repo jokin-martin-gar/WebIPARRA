@@ -1,8 +1,32 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { site } from "@/lib/site";
+
+/**
+ * true cuando el elemento está a menos de ~800 px de la pantalla (y ya no vuelve a false).
+ * Sirve para no descargar posters ni capturas de la parte baja de la página al cargar la portada.
+ */
+function useNear(ref: RefObject<HTMLElement | null>, initial = false) {
+  const [near, setNear] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (near || !el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, near]);
+  return near;
+}
 
 type Props = {
   /** Nombre base en /public/videos (sin extensión): demo, clip-asistente… */
@@ -32,6 +56,8 @@ export function DemoVideo({ name, mobileName, label, playLabel, badge, note, siz
   const [src, setSrc] = useState<string | null>(null);
   const [reduced, setReduced] = useState(false);
   const [userStarted, setUserStarted] = useState(false);
+  // El vídeo principal lleva su poster desde el HTML; los clips, solo al acercarse.
+  const near = useNear(wrap, !!priority);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -100,10 +126,25 @@ export function DemoVideo({ name, mobileName, label, playLabel, badge, note, siz
       </div>
 
       <div ref={wrap} className="relative aspect-video bg-paper" onContextMenu={(e) => e.preventDefault()}>
+        {priority && (
+          // Vídeo principal: el poster va como imagen con dos tamaños (960 px en móvil, 1600 px en escritorio),
+          // así el móvil no descarga el grande. El vídeo, transparente hasta que arranca, queda encima.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={poster}
+            srcSet={`/videos/${name}-poster-960.webp 960w, ${poster} 1600w`}
+            sizes="(min-width: 1024px) 680px, 100vw"
+            alt=""
+            width={1600}
+            height={900}
+            decoding="async"
+            className="demo-video absolute inset-0 h-full w-full object-cover"
+          />
+        )}
         <video
           ref={video}
           className="demo-video absolute inset-0 h-full w-full object-cover"
-          poster={poster}
+          poster={!priority && near ? poster : undefined}
           muted
           loop
           playsInline
@@ -160,6 +201,8 @@ export function DemoVideo({ name, mobileName, label, playLabel, badge, note, siz
 
 /** Captura fija de la demo en el mismo marco (para los módulos sin clip). */
 export function DemoStill({ src, alt, note }: { src: string; alt: string; note?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const near = useNear(box);
   return (
     <figure className="overflow-hidden rounded-lg border border-line bg-white shadow-soft">
       <div className="flex items-center gap-3 border-b border-line bg-paper px-3 py-2" aria-hidden="true">
@@ -173,9 +216,11 @@ export function DemoStill({ src, alt, note }: { src: string; alt: string; note?:
         </span>
         <span className="w-[42px]" />
       </div>
-      <div className="relative aspect-video bg-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" decoding="async" width={1280} height={720} className="demo-video absolute inset-0 h-full w-full object-cover" />
+      <div ref={box} className="relative aspect-video bg-paper" role={near ? undefined : "img"} aria-label={near ? undefined : alt}>
+        {near && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt={alt} loading="lazy" decoding="async" width={1280} height={720} className="demo-video absolute inset-0 h-full w-full object-cover" />
+        )}
         {note && (
           <span className="absolute left-2 top-2 rounded bg-white/90 px-1.5 py-0.5 font-mono text-[0.65rem] text-muted" aria-hidden="true">
             {note}

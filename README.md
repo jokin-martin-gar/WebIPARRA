@@ -4,7 +4,7 @@ Sitio estático en **Next.js (App Router) + TypeScript + Tailwind**, exportado c
 Se puede alojar en Vercel o en cualquier hosting que sirva archivos estáticos.
 
 - Idiomas: castellano en `/` (por defecto), euskera en `/eu/` e inglés en `/en/`.
-- Tipografías IBM Plex Sans y Plex Mono servidas desde el propio proyecto (`@fontsource`, solo latino).
+- Tipografías IBM Plex Sans y Plex Mono servidas desde el propio proyecto (`public/fonts/`, archivos de `@fontsource`, solo latino). Las de la primera pantalla se precargan.
 - Sin analítica ni cookies que no sean técnicas, y sin backend propio.
 
 ## Arrancar la web
@@ -37,7 +37,9 @@ Después de cambiar una variable hay que volver a ejecutar `npm run build`.
 | --- | --- |
 | Teléfonos, correo, correo de Maria Jose Rodriguez, URL ficticia del marco del vídeo | `lib/site.ts`: se actualizan solos en toda la web, en los tres idiomas y en las páginas legales |
 | Todos los textos | `messages/es.ts`, `messages/eu.ts` y `messages/en.ts`, con la misma estructura en los tres. TypeScript no compila si falta una clave en algún idioma. |
-| Ejemplos de ahorro (horas por tarea, coste por hora, semanas) y límites de la calculadora | `lib/roi.ts`. Los nombres de las tareas están en `messages/*.ts` → `roi.tasks`. |
+| Calculadora de ahorro: tareas, fórmulas, sectores, límites y los dos ejemplos | `lib/roi.ts` (ver «Calculadora» más abajo). Los textos de las tareas están en `messages/*.ts` → `roi.tasks`. |
+| Ayudas públicas: programas, importes, enlaces oficiales, pasos, requisitos y fecha de revisión | `lib/grants.ts`, con los textos de los tres idiomas en el mismo archivo |
+| Piezas del configurador «Elige solo lo que necesitas» y sus reglas de plan y nivel | `lib/pieces.ts` (ver «Configurador» más abajo) |
 | Páginas legales | `messages/*.ts` → `legal`. Los datos pendientes están marcados como `[PENDIENTE: …]`. |
 | Colores y tipografía | `tailwind.config.ts` y `app/globals.css` |
 | Logotipo | `npm run logo` regenera los SVG de `public/brand/` y `components/brand/logo-paths.ts` |
@@ -53,7 +55,39 @@ La web **no puede mostrar ninguna cifra de la tarifa de Iparra**. Antes de publi
 npm run check:prices
 ```
 
-Busca «€» en el código y solo deja pasar el coste por hora del INE, los ejemplos de ahorro y la calculadora.
+Busca «€» en el código y solo deja pasar el ahorro de la calculadora y sus ejemplos, el coste por hora (INE) y los importes de las ayudas públicas (`lib/grants.ts`). El configurador no muestra precios: el botón abre un correo con la combinación elegida.
+
+### Ayudas públicas (`lib/grants.ts`)
+
+- `grantPrograms`: identificador y enlace oficial de cada programa (Industria Digitala, IA, Gipuzkoa Digitala / Datekin, Inplantalariak y FUNDAE).
+- `grantsContent`: todos los textos por idioma (nombre, organismo, a quién va, qué cubre, importe, pasos, requisitos, quién hace qué, aviso legal y banda de contacto).
+- Al revisar las convocatorias, cambia `reviewed` («Información revisada en diciembre de 2026») en los tres idiomas y comprueba que los enlaces siguen abiertos.
+
+### Calculadora (`lib/roi.ts`)
+
+Horas a la semana que se recuperan, según el número de personas (1-500, 25 por defecto):
+
+| Tarea | Fórmula (h/semana) |
+| --- | --- |
+| Correo y pedidos | 3 h fijas |
+| Informes de plantilla | 0,1 × personas, mínimo 1 |
+| Partes de trabajo | 0,12 × personas |
+| Documentos para clientes | 0,08 × personas |
+| Recordatorios y avisos | 0,05 × personas, mínimo 1 |
+
+- Jornadas al año = horas × 46 semanas / 8 h. Euros al año = horas × coste por hora × 46.
+- Coste por hora editable, 26 €/h por defecto (coste laboral medio del INE, 26,18 €/h).
+- Cada sector (industria, oficina, salud, hostelería) marca de inicio unas tareas: `defaultTasks`.
+- Ejemplos (`roiExamples`): 10 personas con correo + informes → 4 h y 4.784 € al año; 50 personas con correo + partes + documentos → 13 h y 15.548 € al año.
+
+### Configurador (`lib/pieces.ts`)
+
+Tres familias (informes, app y automatizaciones). Cada pieza lleva el plan o el nivel que activa:
+
+- Plan: **Esencial** (informes, panel, ficha, normativa); **Avanzado** si hay asistente o expedientes; **Integral** si hay simulador o varios centros.
+- Automatizaciones: **Estándar** (correo, agenda, recordatorios); **Conectada** (partes, documentos); **Integración** (ERP o nóminas).
+- `configOnly` marca las piezas que solo salen en el configurador (expedientes y varios centros), no en el diagrama.
+- No se guarda nada: la selección solo vive en la página y se envía en el cuerpo del correo.
 
 ## Regrabar los vídeos cuando cambie la demo
 
@@ -87,9 +121,10 @@ app/(es)/            castellano: portada y páginas legales en la raíz
 app/[lang]/          euskera e inglés (/eu/, /en/)
 app/sitemap.ts, app/robots.ts, app/icon.svg
 components/          secciones, vídeo de la demo, calculadora, formulario, cabecera y pie
-lib/                 datos de contacto, idiomas, ejemplos de ahorro, SEO
+lib/                 datos de contacto, idiomas, calculadora (roi.ts), ayudas (grants.ts), piezas (pieces.ts), SEO
 messages/            textos de los tres idiomas
 public/brand/        logotipos (horizontal, apilado y en blanco) e isotipo
+public/fonts/        IBM Plex Sans y Mono (woff2)
 public/videos/       vídeos, clips, posters y capturas de la demo
 scripts/             logotipo, grabación, codificación, imagen Open Graph y control de precios
 ```
@@ -97,8 +132,9 @@ scripts/             logotipo, grabación, codificación, imagen Open Graph y co
 ## Pendientes
 
 - **Datos legales**: titular, NIF, domicilio, datos registrales, plazo de conservación, proveedores (alojamiento, formularios, correo) y fuero. Buscar `[PENDIENTE` en `messages/`.
-- **Revisión del euskera** por una persona nativa: todo `messages/eu.ts` (marcado con `// REVISAR EUSKERA (nativo)`). Los textos legales en euskera se muestran de momento en castellano, con un aviso.
+- **Revisión del euskera** por una persona nativa: todo `messages/eu.ts` y los textos en euskera de `lib/grants.ts` y `lib/pieces.ts` (marcados con `// REVISAR EUSKERA (nativo)`). Los textos legales en euskera se muestran de momento en castellano, con un aviso.
 - **Dominio**: confirmar el definitivo y ponerlo en `NEXT_PUBLIC_SITE_URL` (la imagen `og.png` también lo cita: regenerarla con `npm run og` si cambia).
 - **Formulario**: crear la cuenta en Formspree (o similar) y poner `NEXT_PUBLIC_FORM_ENDPOINT`. Añadir ese proveedor a la política de privacidad.
 - **Cookies**: comprobar si el hosting definitivo instala alguna cookie técnica.
 - **Fotos del equipo**: ahora se muestran las iniciales.
+- **Ayudas**: revisar en 2027 las nuevas convocatorias y actualizar lib/grants.ts.
