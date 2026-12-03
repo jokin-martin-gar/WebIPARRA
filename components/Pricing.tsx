@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { Calculator } from "./Calculator";
 import { CtaBand } from "./CtaBand";
-import { Roi } from "./Roi";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { home, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -187,17 +186,12 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
           </ul>
         </div>
 
-        {/* 6.4 · Ejemplos de ahorro */}
+        {/* 6.4 · ¿Cuánto te puede ahorrar? (calculadora con los dos ejemplos dentro) */}
         <div className="mt-20">
           <SubHead n="04" title={t.roi.title} intro={t.roi.intro} />
-          <div className="mt-8">
-            <Roi t={t.roi} lang={lang} />
+          <div className="mt-8" data-reveal>
+            <Calculator t={t.roi} lang={lang} contactHref={contactHref} />
           </div>
-        </div>
-
-        {/* 6.5 · Calculadora */}
-        <div className="mt-16" data-reveal>
-          <Calculator t={t.calc} lang={lang} contactHref={contactHref} />
         </div>
       </div>
 

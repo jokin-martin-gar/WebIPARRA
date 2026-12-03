@@ -17,17 +17,21 @@ const DIRS = ["app", "components", "lib", "messages"];
 /** Fragmentos de línea permitidos (todos son ahorro del cliente o coste por hora). */
 const ALLOWED = [
   /from "@\/lib\/format"/,
-  /\{eur\(/,
+  /\beur\(/,
   /export function (eur|rate)/,
   /return lang === "en" \? `€/,
-  /"4\.784 €"/,
+  /return "€\/h"/,
+  /queremos "4\.784 €" siempre/,
   /26,18 €/,
   /€26\.18/,
-  /(ine|management): "/,
+  /Euros (al año|a year) = horas|Euros a year = hours/,
 ];
 
-/** Archivos que solo contienen importes de ayudas públicas (no son tarifa de Iparra). */
-const ALLOWED_FILES = [/lib[\\/]grants\.ts$/];
+/**
+ * Archivos permitidos enteros: lib/grants.ts (importes de ayudas públicas) y lib/roi.ts
+ * (fórmulas y ejemplos de ahorro del cliente). Ninguno puede llevar tarifas de Iparra.
+ */
+const ALLOWED_FILES = [/lib[\\/]grants\.ts$/, /lib[\\/]roi\.ts$/];
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => {
@@ -50,4 +54,4 @@ if (hits.length) {
   console.error("Revisa estas cifras en euros (¿son tarifa de Iparra?):\n" + hits.join("\n"));
   process.exit(1);
 }
-console.log("Control de precios: OK. Solo aparecen el coste por hora, los ejemplos de ahorro y la calculadora.");
+console.log("Control de precios: OK. Solo aparecen el coste por hora, los ahorros de la calculadora y los importes de las ayudas.");
