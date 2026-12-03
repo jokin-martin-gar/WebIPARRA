@@ -6,3 +6,6 @@ next-env.d.ts
 .env*.local
 # Grabaciones en bruto de Playwright (se regeneran con npm run record)
 recordings/
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
