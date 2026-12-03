@@ -33,6 +33,7 @@ export function Header({ lang, t, alternates }: Props) {
     { href: `${base}#${ids.modules}`, label: t.modules },
     { href: `${base}#${ids.automations}`, label: t.automations },
     { href: `${base}#${ids.pricing}`, label: t.pricing },
+    { href: `${base}#${ids.grants}`, label: t.grants },
     { href: `${base}#${ids.about}`, label: t.about },
     { href: `${base}#${ids.contact}`, label: t.contact },
   ];

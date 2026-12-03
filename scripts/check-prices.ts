@@ -26,6 +26,9 @@ const ALLOWED = [
   /(ine|management): "/,
 ];
 
+/** Archivos que solo contienen importes de ayudas públicas (no son tarifa de Iparra). */
+const ALLOWED_FILES = [/lib[\\/]grants\.ts$/];
+
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
@@ -33,7 +36,7 @@ const files = (dir: string): string[] =>
   });
 
 const hits: string[] = [];
-for (const f of DIRS.flatMap((d) => files(join(ROOT, d)))) {
+for (const f of DIRS.flatMap((d) => files(join(ROOT, d))).filter((f) => !ALLOWED_FILES.some((re) => re.test(f)))) {
   readFileSync(f, "utf8")
     .split("\n")
     .forEach((line, i) => {

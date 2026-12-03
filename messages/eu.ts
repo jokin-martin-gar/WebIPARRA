@@ -20,6 +20,7 @@ export const eu: Messages = {
     modules: "Moduluak",
     automations: "Automatizazioak",
     pricing: "Nola lan egiten dugun",
+    grants: "Laguntzak", // REVISAR EUSKERA (nativo)
     about: "Nor gara",
     contact: "Harremana",
     cta: "Hitz egin dezagun 15 minutuz",

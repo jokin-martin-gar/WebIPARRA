@@ -16,6 +16,7 @@ export const en: Messages = {
     modules: "Modules",
     automations: "Automations",
     pricing: "How we work",
+    grants: "Grants",
     about: "About us",
     contact: "Contact",
     cta: "Let's talk for 15 minutes",

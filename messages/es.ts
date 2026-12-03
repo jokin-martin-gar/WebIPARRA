@@ -17,6 +17,7 @@ export const es = {
     modules: "Módulos",
     automations: "Automatizaciones",
     pricing: "Cómo trabajamos",
+    grants: "Ayudas",
     about: "Quiénes somos",
     contact: "Contacto",
     cta: "Hablemos 15 minutos",

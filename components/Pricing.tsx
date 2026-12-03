@@ -9,8 +9,6 @@ import {
   Info,
   Landmark,
   Layers,
-  Mail,
-  Phone,
   Plus,
   Users,
   Wallet,
@@ -18,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Calculator } from "./Calculator";
+import { CtaBand } from "./CtaBand";
 import { Roi } from "./Roi";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { home, type Lang } from "@/lib/i18n";
@@ -203,32 +202,16 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
       </div>
 
       {/* 6.6 · Cierre: invitación a contactar */}
-      <div className="bg-navy py-14 text-white md:py-16">
-        <div className="container text-center">
-          <p className="mx-auto max-w-2xl text-xl font-semibold leading-snug md:text-2xl">{t.cta.text}</p>
-          <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <a href={mailto(t.cta.mailSubject)} className="btn min-h-[56px] bg-copper text-base text-white hover:bg-copper-dark">
-              <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-              {t.cta.write}
-            </a>
-            <a href={`tel:${maider.tel}`} className="btn min-h-[56px] border border-white/30 text-base text-white hover:bg-white/10">
-              <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-              {t.cta.callMaider}
-            </a>
-            <a href={`tel:${joaquin.tel}`} className="btn min-h-[56px] border border-white/30 text-base text-white hover:bg-white/10">
-              <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-              {t.cta.callJoaquin}
-            </a>
-            <a href={site.advisor.mailto} className="btn min-h-[56px] border border-white/30 text-base text-white hover:bg-white/10">
-              <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-              {t.cta.writeAdvisor}
-            </a>
-          </div>
-          <p className="mt-6 text-sm text-white/75">
-            {site.advisor.name} ({site.advisor.firm}) · {site.advisor.email}
-          </p>
-        </div>
-      </div>
+      <CtaBand
+        text={t.cta.text}
+        note={`${site.advisor.name} (${site.advisor.firm}) · ${site.advisor.email}`}
+        buttons={[
+          { href: mailto(t.cta.mailSubject), label: t.cta.write, kind: "mail", primary: true },
+          { href: `tel:${maider.tel}`, label: t.cta.callMaider, kind: "tel" },
+          { href: `tel:${joaquin.tel}`, label: t.cta.callJoaquin, kind: "tel" },
+          { href: site.advisor.mailto, label: t.cta.writeAdvisor, kind: "mail" },
+        ]}
+      />
     </section>
   );
 }

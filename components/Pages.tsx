@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
+import { Grants } from "./Grants";
 import { Header } from "./Header";
 import { Pricing } from "./Pricing";
 import { Reveal } from "./Reveal";
@@ -37,6 +38,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Audience t={t} lang={lang} />
         <Start t={t} lang={lang} />
         <Pricing t={t} lang={lang} />
+        <Grants t={t} lang={lang} />
         <Team t={t} lang={lang} />
         <Trust t={t} lang={lang} />
         <Contact t={t} lang={lang} />
