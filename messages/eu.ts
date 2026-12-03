@@ -184,12 +184,38 @@ export const eu: Messages = {
   // REVISAR EUSKERA (nativo)
   audience: {
     eyebrow: "Norentzat",
-    title: "Industria- eta zerbitzu-ETEak",
-    intro: "Langile propioak eta ezin iritsi den bulego bat dituzten enpresak.",
-    groups: [
-      { title: "Industria eta fabrikazioa", items: ["Lan-parteak", "Laneko arriskuen prebentzioa", "Txandak eta koadranteak", "Eskaeren dokumentazioa"] },
-      { title: "Zerbitzuak", items: ["Agenda eta hitzorduak", "Izen-emateak", "Hirugarrenentzako txostenak", "Aldi baterako kontratuak"] },
+    title: "Pertsonak eta paperak dituen edozein enpresarentzat",
+    intro: "Sektorea berdin da: taldea, bete beharreko arauak eta errepikatzen diren zereginak badituzu, Iparrak laguntzen dizu.",
+    withApp: "Aplikazioarekin",
+    withAuto: "Automatizazioarekin",
+    cases: [
+      {
+        id: "taller",
+        title: "Tailerra edo lantegia",
+        app: ["Tailerreko gorabeherak, haien arriskua eta jarraitu beharreko urratsak", "Laneko arriskuen prebentzioa", "Txandak"],
+        auto: ["Lan-parte digitalak", "Eskaeraka ordenatutako dokumentazioa"],
+      },
+      {
+        id: "clinica",
+        title: "Hortz-klinika edo osasun-zentroa",
+        app: ["Lanaldi-murrizketak", "Gainjartzen diren oporrak", "Lanaldiaren erregistroa"],
+        auto: ["Hitzorduen oroigarriak", "Norbaitek ezeztatzean tarte libreen abisua"],
+      },
+      {
+        id: "hosteleria",
+        title: "Jatetxea edo hotela",
+        app: ["Denboraldiko kontratuak", "Aldizkako finkoak", "Atsedenaldiak eta koadranteak"],
+        auto: ["Berez bidaltzen diren txanda-koadranteak", "Erreserben eta postaren eguneko laburpena"],
+      },
+      {
+        id: "asociacion",
+        title: "Elkartea, ikastetxea edo aisialdi-zentroa",
+        app: ["Begiraleen kontratuak", "Adingabeekin lan egiteko derrigorrezko ziurtagiriak"],
+        auto: ["Familien izen-emateak eta baimenak karpetaka ordenatuta"],
+      },
     ],
+    alsoLabel: "Baita ere",
+    also: ["Bulego profesionalak", "Dendak", "Garraioa", "Eraikuntza", "Logistika", "Hirugarren sektorea"],
   },
   // REVISAR EUSKERA (nativo)
   start: {

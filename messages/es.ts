@@ -173,12 +173,38 @@ export const es = {
   },
   audience: {
     eyebrow: "Para quién",
-    title: "Pymes industriales y de servicios",
-    intro: "Empresas con plantilla propia y una oficina que no da abasto.",
-    groups: [
-      { title: "Industria y fabricación", items: ["Partes de trabajo", "Prevención de riesgos laborales", "Turnos y cuadrantes", "Documentación de pedidos"] },
-      { title: "Servicios", items: ["Agenda y citas", "Inscripciones", "Informes a terceros", "Contratos temporales"] },
+    title: "Para cualquier empresa con personas y papeles",
+    intro: "Da igual el sector: si tienes equipo, normas que cumplir y tareas que se repiten, Iparra te ayuda.",
+    withApp: "Con la app",
+    withAuto: "Con automatización",
+    cases: [
+      {
+        id: "taller",
+        title: "Taller o fábrica",
+        app: ["Incidencias en el taller con su riesgo y los pasos a seguir", "Prevención de riesgos laborales", "Turnos"],
+        auto: ["Partes de trabajo digitales", "Documentación ordenada por pedido"],
+      },
+      {
+        id: "clinica",
+        title: "Clínica dental o centro de salud",
+        app: ["Reducciones de jornada", "Vacaciones que se solapan", "Registro de jornada"],
+        auto: ["Recordatorios de cita", "Aviso de huecos libres cuando alguien cancela"],
+      },
+      {
+        id: "hosteleria",
+        title: "Restaurante u hotel",
+        app: ["Contratos de temporada", "Fijos discontinuos", "Descansos y cuadrantes"],
+        auto: ["Cuadrantes de turnos que se envían solos", "Resumen diario de reservas y correo"],
+      },
+      {
+        id: "asociacion",
+        title: "Asociación, colegio o centro de ocio",
+        app: ["Contratos de monitores", "Certificados obligatorios para trabajar con menores"],
+        auto: ["Inscripciones y autorizaciones de las familias ordenadas por carpeta"],
+      },
     ],
+    alsoLabel: "También",
+    also: ["Despachos profesionales", "Comercios", "Transporte", "Construcción", "Logística", "Tercer sector"],
   },
   start: {
     eyebrow: "Cómo empezamos",

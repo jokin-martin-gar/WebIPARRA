@@ -172,12 +172,38 @@ export const en: Messages = {
   },
   audience: {
     eyebrow: "Who it's for",
-    title: "Industrial and service SMEs",
-    intro: "Companies with their own workforce and an office that can't keep up.",
-    groups: [
-      { title: "Industry and manufacturing", items: ["Work orders", "Occupational health and safety", "Shifts and rotas", "Order documentation"] },
-      { title: "Services", items: ["Calendar and appointments", "Registrations", "Reports to third parties", "Temporary contracts"] },
+    title: "For any company with people and paperwork",
+    intro: "Whatever your sector: if you have a team, rules to comply with and tasks that repeat, Iparra helps.",
+    withApp: "With the app",
+    withAuto: "With automation",
+    cases: [
+      {
+        id: "taller",
+        title: "Workshop or factory",
+        app: ["Shop-floor incidents with their risk and the steps to follow", "Occupational health and safety", "Shifts"],
+        auto: ["Digital work orders", "Documentation organised by order"],
+      },
+      {
+        id: "clinica",
+        title: "Dental clinic or health centre",
+        app: ["Reduced working hours", "Overlapping holidays", "Working-time records"],
+        auto: ["Appointment reminders", "Alerts for free slots when someone cancels"],
+      },
+      {
+        id: "hosteleria",
+        title: "Restaurant or hotel",
+        app: ["Seasonal contracts", "Intermittent permanent contracts", "Breaks and rotas"],
+        auto: ["Shift rotas that send themselves", "Daily summary of bookings and email"],
+      },
+      {
+        id: "asociacion",
+        title: "Association, school or leisure centre",
+        app: ["Instructor contracts", "Mandatory certificates for working with children"],
+        auto: ["Family registrations and permission forms sorted into folders"],
+      },
     ],
+    alsoLabel: "Also",
+    also: ["Professional firms", "Shops", "Transport", "Construction", "Logistics", "Non-profits"],
   },
   start: {
     eyebrow: "How we start",

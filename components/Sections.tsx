@@ -4,11 +4,11 @@ import {
   CalendarClock,
   Check,
   ClipboardList,
-  Factory,
   FileText,
   FolderInput,
   Gavel,
   Inbox,
+  LayoutDashboard,
   Phone,
   RefreshCw,
   Rocket,
@@ -16,13 +16,14 @@ import {
   ServerCog,
   ShieldCheck,
   Smartphone,
-  Store,
   Target,
   UserCheck,
   Users,
+  Workflow,
 } from "lucide-react";
 import { preload } from "react-dom";
 import { DemoStill, DemoVideo } from "./DemoVideo";
+import { illustrations } from "./Illustrations";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import type { Lang } from "@/lib/i18n";
 import { home } from "@/lib/i18n";
@@ -207,34 +208,55 @@ export function Automations({ t }: P) {
 }
 
 export function Audience({ t }: P) {
-  const icons = [Factory, Store];
+  const a = t.audience;
   return (
-    <section className="section border-y border-line bg-cream" aria-labelledby="audience-title">
+    <section className="section" aria-labelledby="audience-title">
       <div className="container">
-        <SectionHead id="audience-title" eyebrow={t.audience.eyebrow} title={t.audience.title} intro={t.audience.intro} />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {t.audience.groups.map((g, i) => {
-            const Icon = icons[i];
+        <SectionHead id="audience-title" eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
+        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+          {a.cases.map((c) => {
+            const Illustration = illustrations[c.id];
             return (
-              <div key={g.title} className="card p-6 md:p-8" data-reveal>
-                <div className="flex items-center gap-4">
-                  <IconBox>
-                    <Icon {...iconProps} />
-                  </IconBox>
-                  <h3 className="text-xl">{g.title}</h3>
+              <li key={c.id} className="card flex flex-col overflow-hidden" data-reveal>
+                <div className="h-32 border-b border-line bg-paper px-6 py-3">
+                  <Illustration />
                 </div>
-                <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                  {g.items.map((it) => (
-                    <li key={it} className="flex gap-2.5 text-[0.975rem]">
-                      <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-copper-bright" aria-hidden="true" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="flex-1 p-6">
+                  <h3 className="text-xl">{c.title}</h3>
+                  <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                    {[
+                      { label: a.withApp, items: c.app, Icon: LayoutDashboard },
+                      { label: a.withAuto, items: c.auto, Icon: Workflow },
+                    ].map((col) => (
+                      <div key={col.label}>
+                        <p className="flex items-center gap-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.1em] text-copper">
+                          <col.Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+                          {col.label}
+                        </p>
+                        <ul className="mt-2 space-y-1.5">
+                          {col.items.map((it) => (
+                            <li key={it} className="flex gap-2 text-[0.95rem]">
+                              <Check size={16} strokeWidth={2} className="mt-1 shrink-0 text-navy" aria-hidden="true" />
+                              {it}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
+        <p className="mt-6 flex flex-wrap items-center gap-2 text-sm" data-reveal>
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted">{a.alsoLabel}:</span>
+          {a.also.map((x) => (
+            <span key={x} className="rounded-full border border-line bg-white px-3 py-1 text-muted">
+              {x}
+            </span>
+          ))}
+        </p>
       </div>
     </section>
   );
