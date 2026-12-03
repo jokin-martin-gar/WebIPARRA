@@ -35,7 +35,7 @@ export function Configurator({ t, lang }: { t: Messages["pieces"]["config"]; lan
   const href = `mailto:${site.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(body)}`;
 
   return (
-    <div className="card grid gap-6 p-6 md:p-8 lg:grid-cols-12 lg:gap-8">
+    <div className="panel grid gap-6 p-6 md:p-8 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-7">
         <h3 className="text-xl">{t.title}</h3>
         <p className="mt-1 text-[0.95rem] text-muted">{t.intro}</p>

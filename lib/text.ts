@@ -23,6 +23,21 @@ export const ids = {
   contact: "contacto",
 } as const;
 
+/** Número de cada sección en su antetítulo («01 · CÓMO FUNCIONA»), en el orden de la portada. */
+export const sectionNo = {
+  how: "01",
+  modules: "02",
+  pieces: "03",
+  automations: "04",
+  audience: "05",
+  start: "06",
+  pricing: "07",
+  grants: "08",
+  team: "09",
+  trust: "10",
+  contact: "11",
+} as const;
+
 /** Rutas de las páginas legales (iguales en los tres idiomas). */
 export const legalSlugs = { notice: "aviso-legal", privacy: "privacidad", cookies: "cookies" } as const;
 export type LegalKey = keyof typeof legalSlugs;

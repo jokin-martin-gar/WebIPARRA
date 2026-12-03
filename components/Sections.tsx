@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  BadgeCheck,
   BellOff,
   CalendarClock,
   Check,
@@ -8,6 +9,7 @@ import {
   FolderInput,
   Gavel,
   Inbox,
+  Languages,
   LayoutDashboard,
   Phone,
   RefreshCw,
@@ -22,12 +24,13 @@ import {
   Workflow,
 } from "lucide-react";
 import { preload } from "react-dom";
+import { Compass } from "./Compass";
 import { DemoStill, DemoVideo } from "./DemoVideo";
 import { illustrations } from "./Illustrations";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import type { Lang } from "@/lib/i18n";
 import { home } from "@/lib/i18n";
-import { ids } from "@/lib/text";
+import { ids, sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 type P = { t: Messages; lang: Lang };
@@ -37,8 +40,11 @@ export function Hero({ t, lang }: P) {
   // El poster del vídeo principal es lo más grande de la primera pantalla: que se descargue cuanto antes.
   preload("/videos/demo-poster.webp", { as: "image", fetchPriority: "high" });
   return (
-    <section className="relative overflow-hidden border-b border-line bg-white" aria-labelledby="hero-title">
-      <div className="container grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+    <section className="relative overflow-hidden bg-white" aria-labelledby="hero-title">
+      {/* Textura: rejilla fina que se desvanece hacia abajo y rosa de los vientos recortada en la esquina */}
+      <div className="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" aria-hidden="true" />
+      <Compass className="absolute -right-48 -top-48 h-[640px] w-[640px] text-navy opacity-[0.06] lg:-right-32 lg:-top-56 lg:h-[760px] lg:w-[760px]" />
+      <div className="container relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
         <div className="lg:col-span-5">
           <h1 id="hero-title" className="text-[2.125rem] leading-[1.15] tracking-[-0.01em] md:text-[2.75rem]">
             {t.hero.title}
@@ -52,11 +58,22 @@ export function Hero({ t, lang }: P) {
               {t.hero.ctaSecondary}
             </a>
           </div>
+          <ul className="mt-6 flex flex-col gap-2 text-[0.925rem] text-ink sm:flex-row sm:flex-wrap sm:gap-x-5">
+            {t.hero.guarantees.map((g, i) => {
+              const Icon = [Languages, ShieldCheck, BadgeCheck][i];
+              return (
+                <li key={g} className="flex items-center gap-2">
+                  <Icon size={16} strokeWidth={1.75} className="shrink-0 text-copper" aria-hidden="true" />
+                  {g}
+                </li>
+              );
+            })}
+          </ul>
           <a href={`${base}#${ids.pricing}`} className="mt-5 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-copper hover:underline hover:underline-offset-4">
             {t.hero.priceLink}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
-          <ul className="mt-10 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-5 font-mono text-[0.72rem] uppercase tracking-wide text-muted">
+          <ul className="mt-8 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-5 font-mono text-[0.72rem] uppercase tracking-wide text-muted">
             {t.hero.sources.map((s) => (
               <li key={s} className="flex items-center gap-1.5">
                 <span className="h-1 w-1 rounded-full bg-copper-bright" aria-hidden="true" />
@@ -65,7 +82,13 @@ export function Hero({ t, lang }: P) {
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-7">
+        <div className="relative lg:col-span-7">
+          {/* Halo radial muy suave detrás del marco del vídeo */}
+          <div
+            className="absolute -inset-[12%] -z-0 rounded-full bg-[radial-gradient(closest-side,rgba(63,100,150,0.16),rgba(63,100,150,0.05)_60%,transparent)]"
+            aria-hidden="true"
+          />
+          <div className="relative">
           <DemoVideo
             name="demo"
             mobileName="demo-movil"
@@ -75,6 +98,7 @@ export function Hero({ t, lang }: P) {
             note={t.video.fictitious}
             priority
           />
+          </div>
         </div>
       </div>
     </section>
@@ -87,7 +111,7 @@ export function Problem({ t }: P) {
     <section className="section bg-paper" aria-labelledby="problem-title">
       <div className="container">
         <SectionHead id="problem-title" eyebrow={t.problem.eyebrow} title={t.problem.title} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {t.problem.items.map((it, i) => {
             const Icon = icons[i];
             return (
@@ -111,8 +135,8 @@ export function How({ t }: P) {
   return (
     <section id={ids.how} className="section" aria-labelledby="how-title">
       <div className="container">
-        <SectionHead id="how-title" eyebrow={t.how.eyebrow} title={t.how.title} intro={t.how.intro} />
-        <ol className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+        <SectionHead id="how-title" n={sectionNo.how} eyebrow={t.how.eyebrow} title={t.how.title} intro={t.how.intro} />
+        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
           {t.how.steps.map((s, i) => {
             const Icon = icons[i];
             return (
@@ -144,10 +168,10 @@ const moduleMedia: Record<string, { clip?: string; still?: string }> = {
 export function Modules({ t, lang }: P) {
   const base = home(lang);
   return (
-    <section id={ids.modules} className="section border-t border-line bg-paper" aria-labelledby="modules-title">
+    <section id={ids.modules} className="section bg-paper" aria-labelledby="modules-title">
       <div className="container">
-        <SectionHead id="modules-title" eyebrow={t.modules.eyebrow} title={t.modules.title} intro={t.modules.intro} />
-        <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+        <SectionHead id="modules-title" n={sectionNo.modules} eyebrow={t.modules.eyebrow} title={t.modules.title} intro={t.modules.intro} />
+        <ul className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
           {t.modules.items.map((m) => {
             const media = moduleMedia[m.id];
             return (
@@ -175,10 +199,10 @@ export function Modules({ t, lang }: P) {
 export function Automations({ t }: P) {
   const icons = [Inbox, Smartphone, FolderInput, CalendarClock];
   return (
-    <section id={ids.automations} className="section" aria-labelledby="auto-title">
-      <div className="container grid gap-12 lg:grid-cols-12">
+    <section id={ids.automations} className="section bg-paper" aria-labelledby="auto-title">
+      <div className="container grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
-          <SectionHead id="auto-title" eyebrow={t.automations.eyebrow} title={t.automations.title} intro={t.automations.intro} />
+          <SectionHead id="auto-title" n={sectionNo.automations} eyebrow={t.automations.eyebrow} title={t.automations.title} intro={t.automations.intro} />
           <ul className="mt-8 space-y-3" data-reveal>
             {t.automations.points.map((p) => (
               <li key={p} className="flex gap-3 text-[0.975rem]">
@@ -212,7 +236,7 @@ export function Audience({ t }: P) {
   return (
     <section className="section" aria-labelledby="audience-title">
       <div className="container">
-        <SectionHead id="audience-title" eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
+        <SectionHead id="audience-title" n={sectionNo.audience} eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
         <ul className="mt-8 grid gap-5 md:grid-cols-2">
           {a.cases.map((c) => {
             const Illustration = illustrations[c.id];
@@ -265,10 +289,10 @@ export function Audience({ t }: P) {
 export function Start({ t }: P) {
   const icons = [Phone, Search, Rocket, RefreshCw];
   return (
-    <section className="section" aria-labelledby="start-title">
+    <section className="section bg-paper" aria-labelledby="start-title">
       <div className="container">
-        <SectionHead id="start-title" eyebrow={t.start.eyebrow} title={t.start.title} />
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <SectionHead id="start-title" n={sectionNo.start} eyebrow={t.start.eyebrow} title={t.start.title} />
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {t.start.steps.map((s, i) => {
             const Icon = icons[i];
             return (
@@ -291,10 +315,10 @@ export function Start({ t }: P) {
 
 export function Team({ t }: P) {
   return (
-    <section id={ids.about} className="section border-t border-line bg-paper" aria-labelledby="team-title">
+    <section id={ids.about} className="section" aria-labelledby="team-title">
       <div className="container">
-        <SectionHead id="team-title" eyebrow={t.team.eyebrow} title={t.team.title} intro={t.team.intro} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        <SectionHead id="team-title" n={sectionNo.team} eyebrow={t.team.eyebrow} title={t.team.title} intro={t.team.intro} />
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {t.team.people.map((p) => (
             <li key={p.name} className="card p-6" data-reveal>
               <div className="flex items-center gap-4">
@@ -318,10 +342,10 @@ export function Team({ t }: P) {
 export function Trust({ t }: P) {
   const icons = [ShieldCheck, FileText, ServerCog, UserCheck];
   return (
-    <section className="section" aria-labelledby="trust-title">
+    <section className="section bg-paper" aria-labelledby="trust-title">
       <div className="container">
-        <SectionHead id="trust-title" eyebrow={t.trust.eyebrow} title={t.trust.title} />
-        <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHead id="trust-title" n={sectionNo.trust} eyebrow={t.trust.eyebrow} title={t.trust.title} />
+        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {t.trust.items.map((it, i) => {
             const Icon = icons[i];
             return (

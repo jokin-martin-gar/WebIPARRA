@@ -67,9 +67,10 @@ export function Header({ lang, t, alternates }: Props) {
           <Logo className="h-8 w-auto" />
         </a>
 
-        <nav aria-label={t.main} className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-5 text-[0.9rem] text-ink">
-            {links.map((l) => (
+        <nav aria-label={t.main} className="ml-auto hidden xl:block">
+          {/* En escritorio, «Contacto» ya está en el botón de la derecha. */}
+          <ul className="flex items-center gap-4 whitespace-nowrap text-[0.875rem] text-ink">
+            {links.slice(0, -1).map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="py-2 hover:text-copper">
                   {l.label}
@@ -79,15 +80,15 @@ export function Header({ lang, t, alternates }: Props) {
           </ul>
         </nav>
 
-        <LangSwitch className="ml-auto hidden lg:ml-0 lg:flex" />
+        <LangSwitch className="ml-auto hidden xl:ml-0 xl:flex" />
 
-        <a href={`${base}#${ids.contact}`} className="btn-primary hidden !min-h-[40px] !px-4 !py-2 sm:inline-flex">
+        <a href={`${base}#${ids.contact}`} className="btn-primary hidden !min-h-[40px] whitespace-nowrap !px-4 !py-2 sm:ml-auto sm:inline-flex xl:ml-0">
           {t.cta}
         </a>
 
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-md text-navy hover:bg-navy-50 sm:ml-0 lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-md text-navy hover:bg-navy-50 sm:ml-0 xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? t.close : t.menu}
@@ -98,7 +99,7 @@ export function Header({ lang, t, alternates }: Props) {
       </div>
 
       {open && (
-        <div id="menu-movil" className="border-t border-line bg-white lg:hidden">
+        <div id="menu-movil" className="border-t border-line bg-white xl:hidden">
           <nav aria-label={t.main} className="container py-4">
             <ul className="flex flex-col">
               {links.map((l) => (

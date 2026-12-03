@@ -4,6 +4,7 @@ import { familyStyle } from "./familyStyle";
 import { SectionHead } from "./ui";
 import type { Lang } from "@/lib/i18n";
 import { combos, diagramPieces, families } from "@/lib/pieces";
+import { sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 /** «Elige solo lo que necesitas»: diagrama de piezas, ejemplos de combinación y configurador. */
@@ -12,7 +13,7 @@ export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
   return (
     <section id="piezas" className="section" aria-labelledby="pieces-title">
       <div className="container">
-        <SectionHead id="pieces-title" eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+        <SectionHead id="pieces-title" n={sectionNo.pieces} eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
         {/* Diagrama: siempre visible, sin interacción */}
         <figure className="mt-8" aria-label={p.diagramLabel}>

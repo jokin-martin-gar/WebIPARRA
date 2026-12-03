@@ -34,6 +34,7 @@ export const en: Messages = {
     ctaPrimary: "Book a meeting",
     ctaSecondary: "See how it works",
     priceLink: "How much does it cost?",
+    guarantees: ["In Spanish, Basque and English", "Data protection by design", "Fixed price, no hourly billing"],
     sources: ["Workers' Statute", "Collective agreement", "Social Security", "Health and safety", "Case law"],
     videoLabel:
       "Silent video: a person walks through the Iparra demo with a fictitious company. It shows the dashboard with traffic lights, the assistant handling a conflict, an employee record, regulations, the simulator and reports.",

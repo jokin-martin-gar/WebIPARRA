@@ -35,6 +35,7 @@ export const es = {
     ctaPrimary: "Solicita una reunión",
     ctaSecondary: "Ver cómo funciona",
     priceLink: "¿Cuánto cuesta?",
+    guarantees: ["En castellano, euskera e inglés", "Protección de datos desde el diseño", "Precio cerrado, sin cobro por horas"],
     sources: ["Estatuto de los Trabajadores", "Convenio colectivo", "Seguridad Social", "Prevención de riesgos", "Jurisprudencia"],
     videoLabel:
       "Vídeo sin sonido: una persona recorre la demo de Iparra con una empresa ficticia. Se ven el panel con semáforo, el asistente ante un conflicto, la ficha de una persona, la normativa, el simulador y los informes.",

@@ -97,7 +97,7 @@ export function Calculator({ t, lang, contactHref }: { t: Messages["roi"]; lang:
   };
 
   return (
-    <div className="card overflow-hidden">
+    <div className="panel overflow-hidden">
       {/* Ejemplos */}
       <div className="border-b border-line bg-paper/60 p-5 md:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted">{t.examplesTitle}</p>

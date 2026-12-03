@@ -39,20 +39,40 @@
 }
 
 @layer components {
+  /* Espaciado (sistema de 8 px): 48 px entre secciones en móvil, 64 en tableta y 80 en escritorio.
+     Del título de sección al contenido, siempre mt-8 (32 px). */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-12 md:py-16 lg:py-20;
   }
   .eyebrow {
-    @apply mb-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-copper;
+    @apply mb-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-copper;
   }
   .h2 {
     @apply text-[1.75rem] leading-tight md:text-[2rem];
   }
   .lead {
-    @apply mt-4 max-w-2xl text-muted;
+    @apply mt-3 max-w-2xl text-muted;
   }
+  /* Tarjeta: borde de 1 px y sombra muy suave que se eleva un poco al pasar el ratón. */
   .card {
+    @apply rounded-lg border border-line bg-white shadow-soft transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  /* Panel: como la tarjeta, pero sin elevación (calculadora, configurador). */
+  .panel {
     @apply rounded-lg border border-line bg-white shadow-soft;
+  }
+  /* Rejilla fina de 1 px, al 3-4 % (portada y bandas oscuras). */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(19, 41, 75, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(19, 41, 75, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[0.95rem] font-medium transition-colors duration-150;
@@ -100,6 +120,9 @@
   }
   .reveal-in {
     transition: none;
+  }
+  .card:hover {
+    transform: none;
   }
 }
 

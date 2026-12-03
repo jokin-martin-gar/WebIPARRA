@@ -4,7 +4,7 @@ import { IconBox, iconProps, SectionHead } from "./ui";
 import { grantPrograms, grantsContent } from "@/lib/grants";
 import type { Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
-import { ids, mailto } from "@/lib/text";
+import { ids, mailto, sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 /** «Ayudas para financiar tu proyecto». Todos los datos están en lib/grants.ts. */
@@ -17,7 +17,7 @@ export function Grants({ t, lang }: { t: Messages; lang: Lang }) {
     <section id={ids.grants} aria-labelledby="grants-title">
       <div className="section bg-paper">
         <div className="container">
-          <SectionHead id="grants-title" eyebrow={g.eyebrow} title={g.title} intro={g.intro} />
+          <SectionHead id="grants-title" n={sectionNo.grants} eyebrow={g.eyebrow} title={g.title} intro={g.intro} />
           <p className="mt-3 font-mono text-xs text-muted">{g.reviewed}</p>
 
           {/* Programas */}
@@ -145,6 +145,7 @@ export function Grants({ t, lang }: { t: Messages; lang: Lang }) {
       </div>
 
       <CtaBand
+        compass
         text={g.cta.text}
         buttons={[
           { href: mailto(g.cta.subject), label: t.cta.write, kind: "mail", primary: true },

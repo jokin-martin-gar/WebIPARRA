@@ -20,7 +20,7 @@ import { CtaBand } from "./CtaBand";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { home, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
-import { ids, mailto } from "@/lib/text";
+import { ids, mailto, sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 function SubHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
@@ -42,13 +42,13 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
   const [maider, joaquin] = site.phones;
 
   return (
-    <section id={ids.pricing} className="border-t border-line" aria-labelledby="pricing-title">
+    <section id={ids.pricing} aria-labelledby="pricing-title">
       <div className="section container">
-        <SectionHead id="pricing-title" eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+        <SectionHead id="pricing-title" n={sectionNo.pricing} eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
         {/* 6.1 · Ni desarrollo a medida ni programa rígido */}
-        <div className="mt-14">
-          <SubHead n="01" title={p.compare.title} />
+        <div className="mt-8">
+          <SubHead n={`${sectionNo.pricing}.1`} title={p.compare.title} />
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {p.compare.cols.map((c, i) => (
               <div key={c.title} className="card p-6 md:p-8" data-reveal>
@@ -73,8 +73,8 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
 
         {/* 6.2 · Así se calcula tu precio */}
-        <div className="mt-20">
-          <SubHead n="02" title={p.formula.title} intro={p.formula.intro} />
+        <div className="mt-16">
+          <SubHead n={`${sectionNo.pricing}.2`} title={p.formula.title} intro={p.formula.intro} />
           <ol className="mt-8 grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
             {p.formula.pieces.map((piece, i) => {
               const Icon = pieceIcons[i];
@@ -164,8 +164,8 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
 
         {/* 6.3 · Tú eliges cómo pagar */}
-        <div className="mt-20">
-          <SubHead n="03" title={p.payment.title} />
+        <div className="mt-16">
+          <SubHead n={`${sectionNo.pricing}.3`} title={p.payment.title} />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.payment.items.map((it, i) => {
               const Icon = payIcons[i];
@@ -187,8 +187,8 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
 
         {/* 6.4 · ¿Cuánto te puede ahorrar? (calculadora con los dos ejemplos dentro) */}
-        <div className="mt-20">
-          <SubHead n="04" title={t.roi.title} intro={t.roi.intro} />
+        <div className="mt-16">
+          <SubHead n={`${sectionNo.pricing}.4`} title={t.roi.title} intro={t.roi.intro} />
           <div className="mt-8" data-reveal>
             <Calculator t={t.roi} lang={lang} contactHref={contactHref} />
           </div>

@@ -39,6 +39,8 @@ export const eu: Messages = {
     ctaPrimary: "Eskatu bilera bat",
     ctaSecondary: "Ikusi nola dabilen",
     priceLink: "Zenbat balio du?",
+    // REVISAR EUSKERA (nativo)
+    guarantees: ["Gaztelaniaz, euskaraz eta ingelesez", "Datuen babesa diseinutik", "Prezio itxia, orduka kobratu gabe"],
     sources: ["Langileen Estatutua", "Hitzarmen kolektiboa", "Gizarte Segurantza", "Arriskuen prebentzioa", "Jurisprudentzia"],
     videoLabel:
       "Soinurik gabeko bideoa: pertsona batek Iparraren demoa erakusten du enpresa fikziozko batekin. Semaforodun panela, gatazka baten aurreko laguntzailea, pertsona baten fitxa, araudia, simulagailua eta txostenak ikusten dira.",

@@ -1,9 +1,35 @@
 import type { ReactNode } from "react";
 
-export function SectionHead({ eyebrow, title, intro, id, light }: { eyebrow?: string; title: string; intro?: string; id?: string; light?: boolean }) {
+/** Cabecera de sección: antetítulo numerado en cobre («01 · CÓMO FUNCIONA»), título y entradilla. */
+export function SectionHead({
+  eyebrow,
+  n,
+  title,
+  intro,
+  id,
+  light,
+}: {
+  eyebrow?: string;
+  /** Número de la sección (lib/text.ts → sectionNo). */
+  n?: string;
+  title: string;
+  intro?: string;
+  id?: string;
+  light?: boolean;
+}) {
   return (
     <div className="max-w-3xl" data-reveal>
-      {eyebrow && <p className={`eyebrow ${light ? "!text-copper-soft" : ""}`}>{eyebrow}</p>}
+      {eyebrow && (
+        <p className={`eyebrow flex items-center gap-2 ${light ? "!text-copper-soft" : ""}`}>
+          {n && (
+            <>
+              <span>{n}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span>{eyebrow}</span>
+        </p>
+      )}
       <h2 id={id} className={`h2 ${light ? "!text-white" : ""}`}>
         {title}
       </h2>
@@ -12,11 +38,11 @@ export function SectionHead({ eyebrow, title, intro, id, light }: { eyebrow?: st
   );
 }
 
-/** Icono de línea fino en azul marino dentro de un recuadro discreto. */
+/** Icono de línea fino dentro de un círculo con fondo tenue. */
 export function IconBox({ children, tone = "navy" }: { children: ReactNode; tone?: "navy" | "light" }) {
   return (
     <span
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border ${tone === "navy" ? "border-line bg-navy-50 text-navy" : "border-white/15 bg-white/5 text-white"}`}
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${tone === "navy" ? "bg-navy-50 text-navy ring-1 ring-navy/5" : "bg-white/10 text-white"}`}
       aria-hidden="true"
     >
       {children}
