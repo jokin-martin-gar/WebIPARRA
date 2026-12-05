@@ -221,7 +221,7 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
           </div>
           {err("privacy")}
           <p id="cf-first-layer" className="mt-3 text-xs leading-relaxed text-muted">
-            {t.firstLayer}
+            {fill(t.firstLayer)}
           </p>
         </div>
       </div>

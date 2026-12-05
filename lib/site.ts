@@ -12,6 +12,12 @@ export const site = {
     { id: "maider", name: "Maider Artano", display: "+34 630 64 84 57", tel: "+34630648457" },
     { id: "joaquin", name: "Joaquin Martin", display: "+34 609 13 14 84", tel: "+34609131484" },
   ],
+  /** Titular del sitio (aviso legal, privacidad, cookies y primera capa del formulario). Persona física con nombre comercial. */
+  owner: {
+    name: "Joaquin Martin Garcia",
+    nif: "73037923C",
+    city: "Donostia / San Sebastián (Gipuzkoa)",
+  },
   /** Servicio de formularios (Formspree o similar). Sin variable, el formulario abre el correo. */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
   /** URL ficticia que se ve en el marco del vídeo. */

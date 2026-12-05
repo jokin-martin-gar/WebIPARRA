@@ -400,7 +400,7 @@ export const es = {
       privacyLink: "política de privacidad",
       privacyAfter: ".",
       firstLayer:
-        "Responsable: Iparra Laboral. Finalidad: responder a tu solicitud. No cedemos tus datos. Puedes ejercer tus derechos de acceso, rectificación y supresión como se explica en la política de privacidad.",
+        "Responsable: {ownerName} (Iparra Laboral). Finalidad: responder a tu solicitud. No cedemos tus datos. Puedes ejercer tus derechos de acceso, rectificación y supresión como se explica en la política de privacidad.",
       submit: "Enviar",
       sending: "Enviando…",
       errors: {
@@ -444,10 +444,9 @@ export const es = {
             "En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de este sitio web:",
           ],
           list: [
-            "Titular: [PENDIENTE: titular]",
-            "NIF: [PENDIENTE: NIF]",
-            "Domicilio: [PENDIENTE: domicilio]",
-            "Datos registrales: [PENDIENTE: inscripción registral, si procede]",
+            "Titular: {ownerName}, con el nombre comercial Iparra Laboral",
+            "NIF: {ownerNif}",
+            "Domicilio: {ownerCity}",
             "Correo electrónico: {email}",
             "Teléfonos: {phoneMaider} · {phoneJoaquin}",
           ],
@@ -499,9 +498,9 @@ export const es = {
           h: "1. Responsable del tratamiento",
           p: ["El responsable del tratamiento de los datos que nos facilitas a través de este sitio web es:"],
           list: [
-            "Titular: [PENDIENTE: titular]",
-            "NIF: [PENDIENTE: NIF]",
-            "Domicilio: [PENDIENTE: domicilio]",
+            "Titular: {ownerName}, con el nombre comercial Iparra Laboral",
+            "NIF: {ownerNif}",
+            "Domicilio: {ownerCity}",
             "Correo electrónico: {email}",
           ],
         },
@@ -574,7 +573,11 @@ export const es = {
           ],
         },
         {
-          h: "4. Cambios",
+          h: "4. Responsable",
+          p: ["El responsable de este sitio web es {ownerName}, con el nombre comercial Iparra Laboral, NIF {ownerNif}, con domicilio en {ownerCity}. Puedes escribirnos a {email}."],
+        },
+        {
+          h: "5. Cambios",
           p: ["Si cambia el uso de cookies, actualizaremos esta política y la fecha de revisión."],
         },
       ],

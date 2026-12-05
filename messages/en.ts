@@ -397,7 +397,7 @@ export const en: Messages = {
       privacyLink: "privacy policy",
       privacyAfter: ".",
       firstLayer:
-        "Controller: Iparra Laboral. Purpose: to answer your request. We do not share your data. You can exercise your rights of access, rectification and erasure as explained in the privacy policy.",
+        "Controller: {ownerName} (Iparra Laboral). Purpose: to answer your request. We do not share your data. You can exercise your rights of access, rectification and erasure as explained in the privacy policy.",
       submit: "Send",
       sending: "Sending…",
       errors: {
@@ -440,10 +440,9 @@ export const en: Messages = {
             "In accordance with article 10 of Spanish Law 34/2002 of 11 July on information society services and electronic commerce (LSSI-CE), these are the details of the owner of this website:",
           ],
           list: [
-            "Owner: [PENDIENTE: titular]",
-            "Tax ID (NIF): [PENDIENTE: NIF]",
-            "Address: [PENDIENTE: domicilio]",
-            "Registry details: [PENDIENTE: inscripción registral, si procede]",
+            "Owner: {ownerName}, trading as Iparra Laboral",
+            "Tax ID (NIF): {ownerNif}",
+            "Address: {ownerCity}, Spain",
             "Email: {email}",
             "Phones: {phoneMaider} · {phoneJoaquin}",
           ],
@@ -494,7 +493,7 @@ export const en: Messages = {
         {
           h: "1. Data controller",
           p: ["The controller of the data you provide through this website is:"],
-          list: ["Owner: [PENDIENTE: titular]", "Tax ID (NIF): [PENDIENTE: NIF]", "Address: [PENDIENTE: domicilio]", "Email: {email}"],
+          list: ["Owner: {ownerName}, trading as Iparra Laboral", "Tax ID (NIF): {ownerNif}", "Address: {ownerCity}, Spain", "Email: {email}"],
         },
         {
           h: "2. What data we process",
@@ -565,7 +564,11 @@ export const en: Messages = {
           ],
         },
         {
-          h: "4. Changes",
+          h: "4. Owner",
+          p: ["This website is owned by {ownerName}, trading as Iparra Laboral, Tax ID (NIF) {ownerNif}, based in {ownerCity}, Spain. You can write to us at {email}."],
+        },
+        {
+          h: "5. Changes",
           p: ["If the use of cookies changes, we will update this policy and the revision date."],
         },
       ],

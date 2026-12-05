@@ -419,7 +419,7 @@ export const eu: Messages = {
       privacyLink: "pribatutasun-politika",
       privacyAfter: ".",
       firstLayer:
-        "Arduraduna: Iparra Laboral. Helburua: zure eskaerari erantzutea. Ez dizkiegu zure datuak beste batzuei lagatzen. Sartzeko, zuzentzeko eta ezabatzeko eskubideak erabil ditzakezu, pribatutasun-politikan azaltzen den bezala.",
+        "Arduraduna: {ownerName} (Iparra Laboral). Helburua: zure eskaerari erantzutea. Ez dizkiegu zure datuak beste batzuei lagatzen. Sartzeko, zuzentzeko eta ezabatzeko eskubideak erabil ditzakezu, pribatutasun-politikan azaltzen den bezala.",
       submit: "Bidali",
       sending: "Bidaltzen…",
       errors: {
