@@ -407,12 +407,10 @@ export const en: Messages = {
         email: "Check the email: it doesn't look valid.",
         phone: "Check the phone number: it doesn't look valid.",
         privacy: "To send it, please accept the privacy policy.",
-        send: "It could not be sent. Write to us at {email} or call us.",
+        send: "We couldn't send your message. Write to us at {email} or call us.",
         summary: "Please check the highlighted fields.",
       },
-      success: "Thank you. We have received your message and will contact you soon.",
-      successMailto: "Your email program has opened with the message ready. You just need to send it.",
-      mailSubject: "Meeting request from the website",
+      success: "Thank you. We have received your message and will reply within 24 working hours.",
     },
     direct: "If you prefer, call us or write to us",
     phones: "Phones",
@@ -524,6 +522,8 @@ export const en: Messages = {
           h: "6. Recipients",
           p: [
             "We do not share your data with third parties, except where legally required. Providers of technical services (web hosting, form delivery and email) act as data processors, under contract and with safeguards.",
+            // [REVISAR LEGAL] Envío del formulario con Resend
+            "The data you send through the contact form reaches us by email via Resend, an email delivery provider acting as a data processor. Resend is based in the United States, so sending it may involve an international data transfer, covered by the safeguards provided for in the GDPR.",
             "Some of these providers may be located outside the European Economic Area; for example, email is provided by Google. In those cases, the transfer is covered by the EU-US Data Privacy Framework or by the standard contractual clauses approved by the European Commission.",
           ],
         },

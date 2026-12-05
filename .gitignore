@@ -3,8 +3,8 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
-.env
-.env*.local
+.env*
+!.env.example
 # Grabaciones en bruto de Playwright (se regeneran con npm run record)
 recordings/
 

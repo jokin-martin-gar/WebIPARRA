@@ -47,7 +47,7 @@ export function Contact({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
 
         <div className="lg:col-span-7" data-reveal>
-          <ContactForm t={c.form} privacyHref={path(lang, legalSlugs.privacy)} />
+          <ContactForm t={c.form} lang={lang} privacyHref={path(lang, legalSlugs.privacy)} />
         </div>
       </div>
     </section>

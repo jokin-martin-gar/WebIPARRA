@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out -l 3100",
+    "start": "next start -p 3100",
     "typecheck": "tsc --noEmit",
     "logo": "tsx scripts/build-logo.ts",
     "record": "tsx scripts/record-demo.ts",
@@ -20,7 +20,8 @@
     "lucide-react": "^0.511.0",
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "resend": "^6.42.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

@@ -1,7 +1,9 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { EMAIL_RE, LIMITS, PHONE_RE, type ContactPayload } from "@/lib/contact";
+import type { Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { fill } from "@/lib/text";
 import type { Messages } from "@/messages/es";
@@ -10,18 +12,20 @@ type F = Messages["contact"]["form"];
 type Field = "name" | "company" | "size" | "phone" | "email" | "message" | "privacy";
 type Errors = Partial<Record<Field | "contact" | "send", string>>;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[\d\s().-]{9,20}$/;
-
 /**
- * Formulario de contacto sin backend propio.
- * - Con NEXT_PUBLIC_FORM_ENDPOINT (Formspree o similar): envío por fetch.
- * - Sin variable: abre el correo del visitante con el mensaje preparado (mailto).
+ * Formulario de contacto: valida en el navegador y envía JSON a /api/contact/ (app/api/contact/route.ts),
+ * que lo manda por correo con Resend. Antispam: campo trampa «website» y tiempo mínimo de relleno.
  */
-export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
+export function ContactForm({ t, lang, privacyHref }: { t: F; lang: Lang; privacyHref: string }) {
   const form = useRef<HTMLFormElement>(null);
+  const shownAt = useRef(0);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+
+  // Momento en que el formulario se pinta en pantalla (para el antispam de tiempo mínimo).
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   function validate(d: FormData): Errors {
     const e: Errors = {};
@@ -38,7 +42,6 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const d = new FormData(ev.currentTarget);
-    if (d.get("_gotcha")) return; // trampa para bots
     const e = validate(d);
     setErrors(e);
     if (Object.keys(e).length) {
@@ -46,49 +49,66 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
       first?.focus();
       return;
     }
-    const data = {
-      nombre: String(d.get("name")).trim(),
-      empresa: String(d.get("company")).trim(),
-      personas: String(d.get("size") ?? ""),
-      telefono: String(d.get("phone") ?? "").trim(),
-      correo: String(d.get("email") ?? "").trim(),
-      mensaje: String(d.get("message") ?? "").trim(),
+    const v = (k: string) => String(d.get(k) ?? "").trim();
+    const payload: ContactPayload = {
+      name: v("name"),
+      company: v("company"),
+      size: v("size"),
+      phone: v("phone"),
+      email: v("email"),
+      message: v("message"),
+      privacy: d.get("privacy") === "on",
+      lang,
+      page: window.location.href,
+      website: v("website"),
+      elapsed: Date.now() - shownAt.current,
     };
-
-    if (!site.formEndpoint) {
-      const body = Object.entries(data)
-        .filter(([, val]) => val)
-        .map(([k, val]) => `${k}: ${val}`)
-        .join("\n");
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(body)}`;
-      setStatus("mailto");
-      return;
-    }
 
     setStatus("sending");
     try {
-      const res = await fetch(site.formEndpoint, {
+      // Con barra final: la web usa trailingSlash y así no hay redirección intermedia.
+      const res = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _subject: t.mailSubject, ...(data.correo ? { _replyto: data.correo } : {}) }),
+        body: JSON.stringify(payload),
       });
+      if (res.status === 400) {
+        // El servidor ha encontrado un dato no válido: se marca el campo con el mismo texto que en el navegador.
+        const json = (await res.json().catch(() => ({}))) as { errors?: Record<string, string> };
+        const server: Errors = {};
+        for (const k of Object.keys(json.errors ?? {})) if (k in t.errors && k !== "send" && k !== "summary") server[k as keyof Errors] = t.errors[k as keyof F["errors"]];
+        setStatus("idle");
+        setErrors(Object.keys(server).length ? server : { send: "1" });
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.current?.reset();
     } catch {
+      // No se borra lo escrito: el usuario puede reintentar o escribirnos directamente.
       setStatus("idle");
-      setErrors({ send: fill(t.errors.send) });
+      setErrors({ send: "1" });
     }
   }
 
-  if (status === "sent" || status === "mailto") {
-    return (
-      <div className="card flex gap-4 p-6 md:p-8" role="status">
-        <CheckCircle2 size={24} strokeWidth={1.5} className="shrink-0 text-ok" aria-hidden="true" />
-        <p className="text-navy">{status === "sent" ? t.success : t.successMailto}</p>
-      </div>
-    );
-  }
+  // Mensaje de error de envío con enlaces directos al correo y a los teléfonos.
+  const [sendBefore, sendAfter = ""] = t.errors.send.split("{email}");
+  const sendError = (
+    <>
+      {sendBefore}
+      <a href={`mailto:${site.email}`} className="font-medium underline underline-offset-2">
+        {site.email}
+      </a>
+      {sendAfter}
+      <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        {site.phones.map((p) => (
+          <a key={p.id} href={`tel:${p.tel}`} className="underline underline-offset-2">
+            {p.name} · {p.display}
+          </a>
+        ))}
+      </span>
+    </>
+  );
 
   const input =
     "mt-1.5 block w-full rounded-md border bg-white px-3.5 py-2.5 text-[1rem] text-ink placeholder:text-muted/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
@@ -114,7 +134,7 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
           <label htmlFor="cf-name" className="text-sm font-medium text-ink">
             {t.name}
           </label>
-          <input id="cf-name" name="name" autoComplete="name" required className={cls("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} />
+          <input id="cf-name" name="name" autoComplete="name" required maxLength={LIMITS.name} className={cls("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} />
           {err("name")}
         </div>
         <div>
@@ -126,6 +146,7 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
             name="company"
             autoComplete="organization"
             required
+            maxLength={LIMITS.company}
             className={cls("company")}
             aria-invalid={!!errors.company}
             aria-describedby={errors.company ? "err-company" : undefined}
@@ -156,6 +177,7 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            maxLength={LIMITS.phone}
             className={cls("phone")}
             aria-invalid={!!(errors.phone || errors.contact)}
             aria-describedby={["cf-contact-hint", errors.phone && "err-phone", errors.contact && "err-contact"].filter(Boolean).join(" ")}
@@ -172,6 +194,7 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
             type="email"
             inputMode="email"
             autoComplete="email"
+            maxLength={LIMITS.email}
             className={cls("email")}
             aria-invalid={!!(errors.email || errors.contact)}
             aria-describedby={["cf-contact-hint", errors.email && "err-email", errors.contact && "err-contact"].filter(Boolean).join(" ")}
@@ -189,14 +212,14 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
             {t.message}
             {optional}
           </label>
-          <textarea id="cf-message" name="message" rows={4} placeholder={t.messageHint} className={`${cls("message")} resize-y`} />
+          <textarea id="cf-message" name="message" rows={4} maxLength={LIMITS.message} placeholder={t.messageHint} className={`${cls("message")} resize-y`} />
         </div>
 
-        {/* Trampa para bots: oculta a personas y lectores de pantalla */}
+        {/* Trampa para bots: invisible, fuera del orden de tabulación y oculta a lectores de pantalla */}
         <div className="hidden" aria-hidden="true">
           <label>
             No rellenar
-            <input name="_gotcha" tabIndex={-1} autoComplete="off" />
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
 
@@ -228,7 +251,14 @@ export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
 
       {errors.send && (
         <p className="mt-5 rounded-md border border-bad/30 bg-bad/5 px-4 py-3 text-sm text-bad" role="alert">
-          {errors.send}
+          {sendError}
+        </p>
+      )}
+
+      {status === "sent" && (
+        <p className="mt-5 flex gap-3 rounded-md border border-ok/30 bg-ok/5 px-4 py-3 text-sm text-navy" role="status">
+          <CheckCircle2 size={20} strokeWidth={1.5} className="shrink-0 text-ok" aria-hidden="true" />
+          {t.success}
         </p>
       )}
 

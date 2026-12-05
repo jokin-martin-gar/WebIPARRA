@@ -410,12 +410,10 @@ export const es = {
         email: "Revisa el correo: no parece válido.",
         phone: "Revisa el teléfono: no parece válido.",
         privacy: "Para enviarlo, acepta la política de privacidad.",
-        send: "No se ha podido enviar. Escríbenos a {email} o llámanos.",
+        send: "No hemos podido enviar el mensaje. Escríbenos a {email} o llámanos.",
         summary: "Revisa los campos marcados.",
       },
-      success: "Gracias. Hemos recibido tu mensaje y te contactaremos pronto.",
-      successMailto: "Se ha abierto tu programa de correo con el mensaje preparado. Solo falta enviarlo.",
-      mailSubject: "Solicitud de reunión desde la web",
+      success: "Gracias. Hemos recibido tu mensaje y te responderemos en menos de 24 horas laborables.",
     },
     direct: "Si lo prefieres, llámanos o escríbenos",
     phones: "Teléfonos",
@@ -533,6 +531,8 @@ export const es = {
           h: "6. Destinatarios",
           p: [
             "No cedemos tus datos a terceros, salvo obligación legal. Los proveedores que nos prestan servicios técnicos (alojamiento web, envío del formulario y correo electrónico) actúan como encargados del tratamiento, con contrato y garantías.",
+            // [REVISAR LEGAL] Envío del formulario con Resend
+            "Los datos que envías con el formulario de contacto nos llegan por correo electrónico a través de Resend, un proveedor de envío de correo que actúa como encargado del tratamiento. Resend tiene su sede en Estados Unidos, por lo que el envío puede implicar una transferencia internacional de datos, amparada en las garantías que prevé el RGPD.",
             "Algunos de estos proveedores pueden estar fuera del Espacio Económico Europeo; por ejemplo, el correo electrónico lo presta Google. En esos casos, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
           ],
         },

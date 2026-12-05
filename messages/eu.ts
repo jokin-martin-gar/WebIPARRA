@@ -429,12 +429,10 @@ export const eu: Messages = {
         email: "Berrikusi helbide elektronikoa: ez dirudi zuzena.",
         phone: "Berrikusi telefonoa: ez dirudi zuzena.",
         privacy: "Bidaltzeko, onartu pribatutasun-politika.",
-        send: "Ezin izan da bidali. Idatzi {email} helbidera edo deitu iezaguzu.",
+        send: "Ezin izan dugu mezua bidali. Idatzi iezaguzu {email} helbidera edo deitu iezaguzu.", // REVISAR EUSKERA (nativo)
         summary: "Berrikusi markatutako eremuak.",
       },
-      success: "Eskerrik asko. Zure mezua jaso dugu eta laster jarriko gara zurekin harremanetan.",
-      successMailto: "Zure posta-programa ireki da mezua prest duela. Bidaltzea besterik ez da falta.",
-      mailSubject: "Bilera-eskaera webgunetik",
+      success: "Eskerrik asko. Zure mezua jaso dugu eta 24 lanordu baino lehen erantzungo dizugu.", // REVISAR EUSKERA (nativo)
     },
     direct: "Nahiago baduzu, deitu edo idatzi iezaguzu",
     phones: "Telefonoak",

@@ -1,11 +1,11 @@
 # Iparra Laboral · web corporativa
 
-Sitio estático en **Next.js (App Router) + TypeScript + Tailwind**, exportado con `output: "export"`.
-Se puede alojar en Vercel o en cualquier hosting que sirva archivos estáticos.
+Web en **Next.js (App Router) + TypeScript + Tailwind**, publicada en Vercel.
+Las páginas se generan estáticas en el build; la única parte con servidor es el envío del formulario (`app/api/contact/route.ts`).
 
 - Idiomas: castellano en `/` (por defecto), euskera en `/eu/` e inglés en `/en/`.
 - Tipografías IBM Plex Sans y Plex Mono servidas desde el propio proyecto (`public/fonts/`, archivos de `@fontsource`, solo latino). Las de la primera pantalla se precargan.
-- Sin analítica ni cookies que no sean técnicas, y sin backend propio.
+- Sin analítica ni cookies que no sean técnicas.
 
 ## Arrancar la web
 
@@ -14,22 +14,37 @@ Necesitas Node 20 o superior.
 ```bash
 npm install
 npm run dev          # desarrollo en http://localhost:3000
-npm run build        # genera el sitio estático en out/
-npm start            # sirve out/ en http://localhost:3100
+npm run build        # compila la web (.next/)
+npm start            # sirve la compilación en http://localhost:3100
 ```
 
-Para publicar, sube la carpeta `out/` (o conecta el repositorio a Vercel, que ejecuta `npm run build`).
+Para publicar, basta con subir a `main`: Vercel ejecuta `npm run build` y la publica.
 
-### Variables de entorno (opcionales)
+### Variables de entorno
 
-Créalas en `.env.local` o en el panel del hosting:
+En Vercel: **Settings → Environment Variables** (entorno *Production*, y también *Preview* si quieres probar el formulario en las vistas previas). En tu ordenador: copia `.env.example` como `.env.local`.
 
 | Variable | Para qué sirve |
 | --- | --- |
-| `NEXT_PUBLIC_FORM_ENDPOINT` | URL del servicio de formularios (por ejemplo, `https://formspree.io/f/xxxxxx`). Sin ella, el formulario abre el programa de correo del visitante con el mensaje ya escrito, dirigido a `iparralaboral@gmail.com`. |
+| `RESEND_API_KEY` | **Obligatoria para enviar el formulario.** Clave de Resend (resend.com → API Keys). Solo existe en el servidor: no lleva nunca el prefijo `NEXT_PUBLIC_`. |
+| `CONTACT_TO_EMAIL` | **Obligatoria.** Dirección a la que llegan las solicitudes: `iparralaboral@gmail.com`. |
+| `RESEND_FROM` | Opcional. Remitente de los correos. Si no se pone: `Web Iparra Laboral <onboarding@resend.dev>`. |
 | `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (por defecto `https://iparralaboral.es`). Se usa en las URL canónicas, el `sitemap.xml`, el `robots.txt` y Open Graph. |
 
-Después de cambiar una variable hay que volver a ejecutar `npm run build`.
+Después de cambiar una variable hay que volver a desplegar (en Vercel: *Deployments → Redeploy*).
+
+### Cómo funciona el formulario de contacto
+
+1. `components/ContactForm.tsx` valida los datos en el navegador y los envía en JSON a `/api/contact/`.
+2. `app/api/contact/route.ts` vuelve a validarlos (mismas reglas, en `lib/contact.ts`) y los envía con Resend a `CONTACT_TO_EMAIL`. El correo lleva una tabla con todos los campos, el idioma, la página de origen y la fecha y hora de Madrid. Con «Responder» se contesta directamente a quien escribió (si dejó su correo).
+3. Antispam sin molestar: un campo oculto `website` que solo rellenan los robots y un tiempo mínimo de 3 segundos entre que se pinta el formulario y se envía. En los dos casos el servidor contesta `200` y no envía nada.
+4. Respuestas: `200` si se envía, `400` con los campos no válidos, `500` si falla el envío o faltan variables. Los errores se ven en Vercel → *Logs* (líneas que empiezan por `[contacto]`).
+
+**Remitente con dominio propio.** Con `onboarding@resend.dev`, Resend solo entrega correos a la dirección con la que se creó la cuenta de Resend: créala con `iparralaboral@gmail.com`. Para enviar desde el dominio:
+
+1. En Resend → *Domains*, añade `iparralaboral.es` y crea en el DNS los registros que indique (SPF y DKIM; DMARC es recomendable).
+2. Cuando aparezca como *Verified*, pon en Vercel `RESEND_FROM=Web Iparra Laboral <web@iparralaboral.es>` (o la dirección que prefieras de ese dominio).
+3. Vuelve a desplegar.
 
 ## Cambiar teléfonos, textos y ejemplos
 
@@ -131,10 +146,10 @@ scripts/             logotipo, grabación, codificación, imagen Open Graph y co
 
 ## Pendientes
 
-- **Datos legales**: titular, NIF, domicilio, datos registrales, plazo de conservación, proveedores (alojamiento, formularios, correo) y fuero. Buscar `[PENDIENTE` en `messages/`.
+- **Textos legales**: revisión por un profesional. El párrafo sobre Resend de la política de privacidad está marcado en el código con `[REVISAR LEGAL]`.
 - **Revisión del euskera** por una persona nativa: todo `messages/eu.ts` y los textos en euskera de `lib/grants.ts` y `lib/pieces.ts` (marcados con `// REVISAR EUSKERA (nativo)`). Los textos legales en euskera se muestran de momento en castellano, con un aviso.
 - **Dominio**: confirmar el definitivo y ponerlo en `NEXT_PUBLIC_SITE_URL` (la imagen `og.png` también lo cita: regenerarla con `npm run og` si cambia).
-- **Formulario**: crear la cuenta en Formspree (o similar) y poner `NEXT_PUBLIC_FORM_ENDPOINT`. Añadir ese proveedor a la política de privacidad.
+- **Formulario**: verificar `iparralaboral.es` en Resend y poner `RESEND_FROM` con una dirección de ese dominio.
 - **Cookies**: comprobar si el hosting definitivo instala alguna cookie técnica.
 - **Fotos del equipo**: ahora se muestran las iniciales.
 - **Ayudas**: revisar en 2027 las nuevas convocatorias y actualizar lib/grants.ts.
