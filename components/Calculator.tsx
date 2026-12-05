@@ -208,9 +208,12 @@ export function Calculator({ t, lang, contactHref }: { t: Messages["roi"]; lang:
                   <li key={task.key}>
                     <label className={`flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 transition-colors duration-150 ${on ? "border-navy/40 bg-navy-50" : "border-line bg-white hover:border-navy/30"}`}>
                       <input type="checkbox" checked={on} onChange={() => toggleTask(task.key)} className="h-4 w-4 shrink-0 accent-navy" />
-                      <span className="flex-1 text-[0.975rem]">{t.tasks[task.key]}</span>
-                      <span className="shrink-0 font-mono text-sm text-navy">
-                        {hrs(taskHours(task, n), lang)} {t.perWeek}
+                      {/* En móvil, las horas van debajo de la tarea para que el texto tenga todo el ancho. */}
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                        <span className="flex-1 text-[0.975rem]">{t.tasks[task.key]}</span>
+                        <span className="shrink-0 font-mono text-sm text-navy">
+                          {hrs(taskHours(task, n), lang)} {t.perWeek}
+                        </span>
                       </span>
                     </label>
                   </li>
@@ -292,7 +295,7 @@ export function Calculator({ t, lang, contactHref }: { t: Messages["roi"]; lang:
             )}
 
             <details className="mt-5 border-t border-navy/10 pt-4 text-sm">
-              <summary className="cursor-pointer font-medium text-navy">{t.howTitle}</summary>
+              <summary className="-my-3 cursor-pointer py-3 font-medium text-navy">{t.howTitle}</summary>
               {t.how.map((line) => (
                 <p key={line} className="mt-2 text-muted">
                   {line}

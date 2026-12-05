@@ -357,13 +357,12 @@ export const eu: Messages = {
   cta: {
     text: "Zure enpresan zenbat izango litzatekeen jakin nahi duzu? Konpromisorik gabe kalkulatuko dizugu.", // REVISAR EUSKERA (nativo)
     button: "Eskatu zure kalkulua", // REVISAR EUSKERA (nativo)
-    write: "Idatzi iezaguzu",
   },
   // REVISAR EUSKERA (nativo)
   team: {
     eyebrow: "Nor gara",
     title: "Inguruko enpresa ezagutzen duten pertsonak",
-    intro: "Lan-zuzenbidea, ekonomia eta teknologia talde berean.",
+    intro: "Ekonomia, lan-kudeaketa eta teknologia taldean, inguruko lan-aholkularitza baten laguntzarekin.", // REVISAR EUSKERA (nativo),
     teamLabel: "Taldea", // REVISAR EUSKERA (nativo)
     people: [
       {

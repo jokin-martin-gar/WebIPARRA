@@ -338,12 +338,11 @@ export const en: Messages = {
   cta: {
     text: "Want to know what it would cost for your company? We'll work it out for you, with no obligation.",
     button: "Get your estimate",
-    write: "Write to us",
   },
   team: {
     eyebrow: "About us",
     title: "People who know local businesses",
-    intro: "Employment law, economics and technology in the same team.",
+    intro: "Economics, employment management and technology in the team, backed by a local employment advisory firm.",
     teamLabel: "Team",
     people: [
       {

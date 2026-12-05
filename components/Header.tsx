@@ -48,7 +48,7 @@ export function Header({ lang, t, alternates }: Props) {
             hrefLang={l}
             lang={l}
             aria-current={l === lang ? "true" : undefined}
-            className={`rounded px-1 py-1 uppercase ${l === lang ? "font-medium text-navy underline decoration-copper decoration-2 underline-offset-4" : "text-muted hover:text-navy"}`}
+            className={`rounded px-1 py-1 uppercase max-xl:inline-flex max-xl:min-h-11 max-xl:items-center max-xl:px-2 ${l === lang ? "font-medium text-navy underline decoration-copper decoration-2 underline-offset-4" : "text-muted hover:text-navy"}`}
           >
             {l}
           </a>

@@ -341,13 +341,11 @@ export const es = {
     text: "¿Quieres saber cuánto sería en tu empresa? Te lo calculamos sin compromiso.",
     /** Botón de la banda de precio (lleva al formulario). */
     button: "Pide tu cálculo",
-    /** Botón genérico para cualquier otra banda que lleve al formulario. */
-    write: "Escríbenos",
   },
   team: {
     eyebrow: "Quiénes somos",
     title: "Personas que conocen la empresa de la zona",
-    intro: "Derecho laboral, economía y tecnología en el mismo equipo.",
+    intro: "Economía, gestión laboral y tecnología en el equipo, con el apoyo de una asesoría laboral de la zona.",
     teamLabel: "Equipo",
     people: [
       {

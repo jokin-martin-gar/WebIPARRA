@@ -60,17 +60,20 @@ export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
               <li key={c.id} className="card flex flex-col p-6" data-reveal>
                 <p className="font-semibold text-navy">{p.combos[c.id].quote}</p>
                 <p className="mt-1 text-[0.95rem] text-muted">{p.combos[c.id].text}</p>
-                <div className="mt-5 grid grid-cols-3 gap-2" role="img" aria-label={`${p.chosen}: ${names.join(", ")}`}>
+                {/* Una fila por familia: nombre completo encima y sus piezas en línea (antes, en columnas, los nombres se cortaban). */}
+                <div className="mt-5 space-y-3" role="img" aria-label={`${p.chosen}: ${names.join(", ")}`}>
                   {families.map((f) => (
-                    <div key={f.id} className="space-y-1.5">
-                      <p className={`truncate font-mono text-[0.65rem] uppercase tracking-wide ${diagramPieces.some((x) => x.family === f.id && c.pieces.includes(x.id)) ? familyStyle[f.id].text : "text-muted/60"}`}>
+                    <div key={f.id}>
+                      <p className={`font-mono text-[0.68rem] uppercase tracking-wide ${diagramPieces.some((x) => x.family === f.id && c.pieces.includes(x.id)) ? familyStyle[f.id].text : "text-muted/60"}`}>
                         {f.name[lang]}
                       </p>
-                      {diagramPieces
-                        .filter((x) => x.family === f.id)
-                        .map((x) => (
-                          <span key={x.id} className={`block h-2.5 rounded-sm ${c.pieces.includes(x.id) ? familyStyle[f.id].bg : "bg-line"}`} />
-                        ))}
+                      <div className="mt-1.5 flex gap-1.5">
+                        {diagramPieces
+                          .filter((x) => x.family === f.id)
+                          .map((x) => (
+                            <span key={x.id} className={`block h-2.5 flex-1 rounded-sm ${c.pieces.includes(x.id) ? familyStyle[f.id].bg : "bg-line"}`} />
+                          ))}
+                      </div>
                     </div>
                   ))}
                 </div>

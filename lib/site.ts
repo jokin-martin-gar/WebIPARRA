@@ -17,5 +17,3 @@ export const site = {
   /** URL ficticia que se ve en el marco del vídeo. */
   appUrl: "app.iparralaboral.eus",
 } as const;
-
-export const mailtoPrice = `mailto:${site.email}?subject=${encodeURIComponent("Quiero saber el precio para mi empresa")}`;

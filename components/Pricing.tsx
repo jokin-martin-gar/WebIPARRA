@@ -173,7 +173,7 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
                   <p className="mt-3 font-semibold text-navy">{it.title}</p>
                   <p className="mt-1 text-[0.925rem] text-muted">{it.text}</p>
                   {i === p.payment.items.length - 1 && (
-                    <a href={`${home(lang)}#${ids.grants}`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
+                    <a href={`${home(lang)}#${ids.grants}`} className="-mb-3 -mt-1 inline-flex items-center gap-1 py-3 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
                       {p.payment.grantsLink}
                       <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                     </a>

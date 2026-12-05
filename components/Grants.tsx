@@ -24,7 +24,7 @@ export function Grants({ t, lang }: { t: Messages; lang: Lang }) {
               const p = g.programs[id];
               return (
                 <li key={id} className="card flex flex-col p-6" data-reveal>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                     <p className="flex items-center gap-2 text-sm text-muted">
                       <Building2 size={16} strokeWidth={1.5} className="shrink-0 text-navy" aria-hidden="true" />
                       {p.org}

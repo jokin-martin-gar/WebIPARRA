@@ -63,7 +63,7 @@ export function LegalPage({ lang, k }: { lang: Lang; k: LegalKey }) {
       <Header lang={lang} t={t.nav} alternates={alternates} />
       <main id="contenido" className="section">
         <article className="container max-w-3xl">
-          <a href={home(lang)} className="inline-flex items-center gap-1.5 text-sm text-copper hover:underline hover:underline-offset-4">
+          <a href={home(lang)} className="-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-copper hover:underline hover:underline-offset-4">
             <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
             {t.footer.back}
           </a>

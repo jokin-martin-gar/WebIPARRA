@@ -66,7 +66,7 @@ export function Hero({ t, lang }: P) {
               );
             })}
           </ul>
-          <a href={`${base}#${ids.pricing}`} className="mt-5 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-copper hover:underline hover:underline-offset-4">
+          <a href={`${base}#${ids.pricing}`} className="-mb-2.5 mt-2.5 inline-flex items-center gap-1.5 py-2.5 text-[0.95rem] font-medium text-copper hover:underline hover:underline-offset-4">
             {t.hero.priceLink}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
@@ -172,7 +172,7 @@ export function Modules({ t, lang }: P) {
           {t.modules.items.map((m) => {
             const media = moduleMedia[m.id];
             return (
-              <li key={m.id} data-reveal>
+              <li key={m.id} className="min-w-0" data-reveal>
                 {media.clip ? (
                   <DemoVideo name={media.clip} label={m.media} playLabel={t.video.play} size="sm" note={t.video.fictitious} />
                 ) : (
@@ -180,7 +180,7 @@ export function Modules({ t, lang }: P) {
                 )}
                 <h3 className="mt-5 text-xl">{m.title}</h3>
                 <p className="mt-2 max-w-prose text-muted">{m.text}</p>
-                <a href={`${base}#${ids.contact}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
+                <a href={`${base}#${ids.contact}`} className="-mb-3 inline-flex items-center gap-1 py-3 text-sm font-medium text-copper hover:underline hover:underline-offset-4">
                   {t.modules.ask}
                   <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
