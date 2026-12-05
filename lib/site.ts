@@ -5,8 +5,8 @@
  */
 export const site = {
   name: "Iparra Laboral",
-  /** Dominio definitivo. [PENDIENTE: confirmar dominio] */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iparralaboral.eus").replace(/\/$/, ""),
+  /** Dominio definitivo. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iparralaboral.es").replace(/\/$/, ""),
   email: "iparralaboral@gmail.com",
   phones: [
     { id: "maider", name: "Maider Artano", display: "+34 630 64 84 57", tel: "+34630648457" },
@@ -21,5 +21,5 @@ export const site = {
   /** Servicio de formularios (Formspree o similar). Sin variable, el formulario abre el correo. */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
   /** URL ficticia que se ve en el marco del vídeo. */
-  appUrl: "app.iparralaboral.eus",
+  appUrl: "app.iparralaboral.es",
 } as const;

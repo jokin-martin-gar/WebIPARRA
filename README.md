@@ -27,7 +27,7 @@ Créalas en `.env.local` o en el panel del hosting:
 | Variable | Para qué sirve |
 | --- | --- |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | URL del servicio de formularios (por ejemplo, `https://formspree.io/f/xxxxxx`). Sin ella, el formulario abre el programa de correo del visitante con el mensaje ya escrito, dirigido a `iparralaboral@gmail.com`. |
-| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (por defecto `https://iparralaboral.eus`). Se usa en las URL canónicas, el `sitemap.xml`, el `robots.txt` y Open Graph. |
+| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (por defecto `https://iparralaboral.es`). Se usa en las URL canónicas, el `sitemap.xml`, el `robots.txt` y Open Graph. |
 
 Después de cambiar una variable hay que volver a ejecutar `npm run build`.
 

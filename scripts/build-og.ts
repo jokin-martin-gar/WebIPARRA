@@ -26,7 +26,7 @@ p{font-size:24px;color:rgba(255,255,255,.72);font-weight:600}
 <div class="logo">${logo}</div>
 <div><div class="bar"><i style="width:80%;background:#fff"></i><i style="width:20%;background:#D06A3A"></i></div>
 <h1>El norte laboral de tu empresa</h1></div>
-<p>Gestión laboral y automatizaciones para pymes · iparralaboral.eus</p>
+<p>Gestión laboral y automatizaciones para pymes · iparralaboral.es</p>
 </body></html>`;
 
 (async () => {
