@@ -10,7 +10,7 @@ export function fill(s: string) {
     .replaceAll("{phoneJoaquin}", joaquin.display)
     .replaceAll("{ownerName}", site.owner.name)
     .replaceAll("{ownerNif}", site.owner.nif)
-    .replaceAll("{ownerCity}", site.owner.city);
+    .replaceAll("{ownerAddress}", site.owner.address);
 }
 
 export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

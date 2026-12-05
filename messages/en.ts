@@ -442,7 +442,7 @@ export const en: Messages = {
           list: [
             "Owner: {ownerName}, trading as Iparra Laboral",
             "Tax ID (NIF): {ownerNif}",
-            "Address: {ownerCity}, Spain",
+            "Address: {ownerAddress}, Spain",
             "Email: {email}",
             "Phones: {phoneMaider} · {phoneJoaquin}",
           ],
@@ -482,7 +482,7 @@ export const en: Messages = {
         {
           h: "7. Applicable law and jurisdiction",
           p: [
-            "This legal notice is governed by Spanish law. Any dispute shall be submitted to the courts that have jurisdiction under the law. [PENDIENTE: fuero, si se desea fijar uno]",
+            "This legal notice is governed by Spanish law. Any dispute shall be submitted to the courts of Donostia / San Sebastián, unless the law provides otherwise. If the user is a consumer, the courts of their place of residence shall have jurisdiction.",
           ],
         },
       ],
@@ -493,7 +493,7 @@ export const en: Messages = {
         {
           h: "1. Data controller",
           p: ["The controller of the data you provide through this website is:"],
-          list: ["Owner: {ownerName}, trading as Iparra Laboral", "Tax ID (NIF): {ownerNif}", "Address: {ownerCity}, Spain", "Email: {email}"],
+          list: ["Owner: {ownerName}, trading as Iparra Laboral", "Tax ID (NIF): {ownerNif}", "Address: {ownerAddress}, Spain", "Email: {email}"],
         },
         {
           h: "2. What data we process",
@@ -517,14 +517,14 @@ export const en: Messages = {
         {
           h: "5. How long we keep it",
           p: [
-            "For as long as needed to deal with your request. If no business relationship follows, we delete it, unless we must keep it for the periods required by law. [PENDIENTE: confirmar plazo concreto]",
+            "While we deal with your request. If no business relationship follows, we keep it for a maximum of 1 year from our last contact and then delete it. If you become a client, we keep it for the duration of the relationship and, afterwards, for the periods required by law.",
           ],
         },
         {
           h: "6. Recipients",
           p: [
             "We do not share your data with third parties, except where legally required. Providers of technical services (web hosting, form delivery and email) act as data processors, under contract and with safeguards.",
-            "[PENDIENTE: nombre del alojamiento, del servicio de formularios y del correo; y, si alguno está fuera del Espacio Económico Europeo, las garantías de la transferencia internacional]",
+            "Some of these providers may be located outside the European Economic Area; for example, email is provided by Google. In those cases, the transfer is covered by the EU-US Data Privacy Framework or by the standard contractual clauses approved by the European Commission.",
           ],
         },
         {
@@ -554,7 +554,7 @@ export const en: Messages = {
           p: [
             "This site does not use analytics, advertising or third-party cookies. Fonts and videos are served from the site itself, without external services.",
             "That is why we do not show you a cookie banner: we do not install any cookie that requires your consent. If a technical cookie essential for the site to work were ever needed, we would list it here.",
-            "[PENDIENTE: revisar si el alojamiento definitivo instala alguna cookie técnica]",
+            "The hosting provider may use technical or security cookies that are essential to serve the site. These cookies do not require your consent (article 22.2 LSSI-CE).",
           ],
         },
         {
@@ -565,7 +565,7 @@ export const en: Messages = {
         },
         {
           h: "4. Owner",
-          p: ["This website is owned by {ownerName}, trading as Iparra Laboral, Tax ID (NIF) {ownerNif}, based in {ownerCity}, Spain. You can write to us at {email}."],
+          p: ["This website is owned by {ownerName}, trading as Iparra Laboral, Tax ID (NIF) {ownerNif}, based in {ownerAddress}, Spain. You can write to us at {email}."],
         },
         {
           h: "5. Changes",

@@ -16,7 +16,7 @@ export const site = {
   owner: {
     name: "Joaquin Martin Garcia",
     nif: "73037923C",
-    city: "Donostia / San Sebastián (Gipuzkoa)",
+    address: "Calle Morronguilleta, 11-13, Bajo, 20100 Errenteria (Gipuzkoa)",
   },
   /** Servicio de formularios (Formspree o similar). Sin variable, el formulario abre el correo. */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",

@@ -446,7 +446,7 @@ export const es = {
           list: [
             "Titular: {ownerName}, con el nombre comercial Iparra Laboral",
             "NIF: {ownerNif}",
-            "Domicilio: {ownerCity}",
+            "Domicilio: {ownerAddress}",
             "Correo electrónico: {email}",
             "Teléfonos: {phoneMaider} · {phoneJoaquin}",
           ],
@@ -486,7 +486,7 @@ export const es = {
         {
           h: "7. Legislación aplicable y jurisdicción",
           p: [
-            "Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la ley. [PENDIENTE: fuero, si se desea fijar uno]",
+            "Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Donostia / San Sebastián, salvo que la ley disponga otro fuero. Si el usuario es consumidor, serán competentes los de su domicilio.",
           ],
         },
       ],
@@ -500,7 +500,7 @@ export const es = {
           list: [
             "Titular: {ownerName}, con el nombre comercial Iparra Laboral",
             "NIF: {ownerNif}",
-            "Domicilio: {ownerCity}",
+            "Domicilio: {ownerAddress}",
             "Correo electrónico: {email}",
           ],
         },
@@ -526,14 +526,14 @@ export const es = {
         {
           h: "5. Cuánto tiempo los conservamos",
           p: [
-            "El tiempo necesario para atender tu solicitud. Si después no hay relación comercial, los suprimimos, salvo que debamos conservarlos durante los plazos que fija la ley. [PENDIENTE: confirmar plazo concreto]",
+            "Mientras atendemos tu solicitud. Si después no llegamos a tener relación comercial, los conservamos como máximo 1 año desde nuestro último contacto y luego los suprimimos. Si pasas a ser cliente, los conservamos mientras dure la relación y, después, durante los plazos que exige la ley.",
           ],
         },
         {
           h: "6. Destinatarios",
           p: [
             "No cedemos tus datos a terceros, salvo obligación legal. Los proveedores que nos prestan servicios técnicos (alojamiento web, envío del formulario y correo electrónico) actúan como encargados del tratamiento, con contrato y garantías.",
-            "[PENDIENTE: nombre del alojamiento, del servicio de formularios y del correo; y, si alguno está fuera del Espacio Económico Europeo, las garantías de la transferencia internacional]",
+            "Algunos de estos proveedores pueden estar fuera del Espacio Económico Europeo; por ejemplo, el correo electrónico lo presta Google. En esos casos, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
           ],
         },
         {
@@ -563,7 +563,7 @@ export const es = {
           p: [
             "Este sitio no usa cookies de análisis, de publicidad ni de terceros. Las tipografías y los vídeos se sirven desde el propio sitio, sin servicios externos.",
             "Por eso no te mostramos un aviso de cookies: no instalamos ninguna que requiera tu consentimiento. Si en el futuro hiciera falta alguna cookie técnica, imprescindible para el funcionamiento del sitio, la indicaríamos aquí.",
-            "[PENDIENTE: revisar si el alojamiento definitivo instala alguna cookie técnica]",
+            "El proveedor de alojamiento puede usar cookies técnicas o de seguridad imprescindibles para servir el sitio. Estas cookies no necesitan tu consentimiento (artículo 22.2 de la LSSI-CE).",
           ],
         },
         {
@@ -574,7 +574,7 @@ export const es = {
         },
         {
           h: "4. Responsable",
-          p: ["El responsable de este sitio web es {ownerName}, con el nombre comercial Iparra Laboral, NIF {ownerNif}, con domicilio en {ownerCity}. Puedes escribirnos a {email}."],
+          p: ["El responsable de este sitio web es {ownerName}, con el nombre comercial Iparra Laboral, NIF {ownerNif}, con domicilio en {ownerAddress}. Puedes escribirnos a {email}."],
         },
         {
           h: "5. Cambios",
