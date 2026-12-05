@@ -35,7 +35,7 @@ Después de cambiar una variable hay que volver a ejecutar `npm run build`.
 
 | Qué | Dónde |
 | --- | --- |
-| Teléfonos, correo, correo de Maria Jose Rodriguez, URL ficticia del marco del vídeo | `lib/site.ts`: se actualizan solos en toda la web, en los tres idiomas y en las páginas legales |
+| Teléfonos, correo, URL ficticia del marco del vídeo | `lib/site.ts`: se actualizan solos en toda la web, en los tres idiomas y en las páginas legales |
 | Todos los textos | `messages/es.ts`, `messages/eu.ts` y `messages/en.ts`, con la misma estructura en los tres. TypeScript no compila si falta una clave en algún idioma. |
 | Calculadora de ahorro: tareas, fórmulas, sectores, límites y los dos ejemplos | `lib/roi.ts` (ver «Calculadora» más abajo). Los textos de las tareas están en `messages/*.ts` → `roi.tasks`. |
 | Ayudas públicas: programas, importes, enlaces oficiales, pasos, requisitos y fecha de revisión | `lib/grants.ts`, con los textos de los tres idiomas en el mismo archivo |

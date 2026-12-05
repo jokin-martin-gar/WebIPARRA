@@ -336,24 +336,16 @@ export const en: Messages = {
     cta: "I want the calculation with my data",
   },
   cta: {
-    text: "Want to know what it would cost for your company? Write to us or call us, with no obligation.",
+    text: "Want to know what it would cost for your company? We'll work it out for you, with no obligation.",
+    button: "Get your estimate",
     write: "Write to us",
-    callMaider: "Call Maider",
-    callJoaquin: "Call Joaquin",
-    writeAdvisor: "Email Maria Jose",
-    mailSubject: "I'd like to know the price for my company",
   },
   team: {
     eyebrow: "About us",
     title: "People who know local businesses",
     intro: "Employment law, economics and technology in the same team.",
+    teamLabel: "Team",
     people: [
-      {
-        initials: "MJR",
-        name: "Maria Jose Rodriguez",
-        role: "Partner at the Jakin advisory firm",
-        text: "More than 20 years alongside local businesses. She works with Iparra Laboral from the Jakin advisory firm.",
-      },
       {
         initials: "MA",
         name: "Maider Artano",
@@ -367,6 +359,14 @@ export const en: Messages = {
         text: "Double degree in Business Administration and Computer Engineering, and a master's in Banking and Financial Regulation. Previous experience at PwC.",
       },
     ],
+    collaborator: {
+      label: "Collaborator · Employment advisory",
+      initials: "MJR",
+      name: "Maria Jose Rodriguez",
+      role: "Partner at the Jakin advisory firm",
+      text: "More than 20 years alongside local businesses. She works with Iparra Laboral from the Jakin advisory firm.",
+      note: "She collaborates with Iparra Laboral, contributing her experience in employment advisory.",
+    },
   },
   trust: {
     eyebrow: "Trust and data",
@@ -418,8 +418,6 @@ export const en: Messages = {
     direct: "If you prefer, call us or write to us",
     phones: "Phones",
     email: "Email",
-    advisor: "Maria Jose Rodriguez (Jakin)",
-    writeAdvisor: "Email Maria Jose",
   },
   footer: {
     tagline: "Employment law, applied to your company's real situation.",

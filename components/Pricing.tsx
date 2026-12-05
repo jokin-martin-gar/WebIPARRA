@@ -19,8 +19,7 @@ import { Calculator } from "./Calculator";
 import { CtaBand } from "./CtaBand";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { home, type Lang } from "@/lib/i18n";
-import { site } from "@/lib/site";
-import { ids, mailto, sectionNo } from "@/lib/text";
+import { ids, sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
 function SubHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
@@ -39,7 +38,6 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
   const contactHref = `${home(lang)}#${ids.contact}`;
   const pieceIcons = [Wrench, CalendarDays, Workflow];
   const payIcons = [CreditCard, Wallet, Layers, Landmark];
-  const [maider, joaquin] = site.phones;
 
   return (
     <section id={ids.pricing} aria-labelledby="pricing-title">
@@ -196,16 +194,7 @@ export function Pricing({ t, lang }: { t: Messages; lang: Lang }) {
       </div>
 
       {/* 6.6 · Cierre: invitación a contactar */}
-      <CtaBand
-        text={t.cta.text}
-        note={`${site.advisor.name} (${site.advisor.firm}) · ${site.advisor.email}`}
-        buttons={[
-          { href: mailto(t.cta.mailSubject), label: t.cta.write, kind: "mail", primary: true },
-          { href: `tel:${maider.tel}`, label: t.cta.callMaider, kind: "tel" },
-          { href: `tel:${joaquin.tel}`, label: t.cta.callJoaquin, kind: "tel" },
-          { href: site.advisor.mailto, label: t.cta.writeAdvisor, kind: "mail" },
-        ]}
-      />
+      <CtaBand text={t.cta.text} button={t.cta.button} />
     </section>
   );
 }

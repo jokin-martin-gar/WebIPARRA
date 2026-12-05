@@ -38,7 +38,7 @@ export type GrantsContent = {
   requirements: { title: string; items: string[] };
   roles: { us: { title: string; items: string[] }; you: { title: string; items: string[] } };
   disclaimer: string;
-  cta: { text: string; subject: string };
+  cta: { text: string; subject: string; button: string };
 };
 
 export const grantsContent: Record<Lang, GrantsContent> = {
@@ -128,7 +128,7 @@ export const grantsContent: Record<Lang, GrantsContent> = {
       },
     },
     disclaimer: "La concesión depende de cada convocatoria y no está garantizada. Mandan siempre las bases oficiales.",
-    cta: { text: "¿Tu empresa puede pedir alguna ayuda? Escríbenos y lo miramos sin compromiso.", subject: "Ayudas para mi empresa" },
+    cta: { text: "¿Tu empresa puede pedir alguna ayuda? Escríbenos y lo miramos sin compromiso.", subject: "Ayudas para mi empresa", button: "Consulta si tu empresa puede pedir ayudas" },
   },
 
   // REVISAR EUSKERA (nativo): todo el bloque
@@ -218,7 +218,7 @@ export const grantsContent: Record<Lang, GrantsContent> = {
       },
     },
     disclaimer: "Emakida deialdi bakoitzaren araberakoa da eta ez dago bermatuta. Oinarri ofizialak dira beti nagusi.",
-    cta: { text: "Zure enpresak laguntzaren bat eska dezake? Idatzi iezaguzu eta konpromisorik gabe aztertuko dugu.", subject: "Laguntzak nire enpresarentzat" },
+    cta: { text: "Zure enpresak laguntzaren bat eska dezake? Idatzi iezaguzu eta konpromisorik gabe aztertuko dugu.", subject: "Laguntzak nire enpresarentzat", button: "Kontsultatu zure enpresak laguntzak eska ditzakeen" /* REVISAR EUSKERA (nativo) */ },
   },
 
   en: {
@@ -307,6 +307,6 @@ export const grantsContent: Record<Lang, GrantsContent> = {
       },
     },
     disclaimer: "Awards depend on each call and are not guaranteed. The official rules always prevail.",
-    cta: { text: "Could your company apply for a grant? Write to us and we'll look into it, with no obligation.", subject: "Grants for my company" },
+    cta: { text: "Could your company apply for a grant? Write to us and we'll look into it, with no obligation.", subject: "Grants for my company", button: "Check whether your company can apply for grants" },
   },
 };

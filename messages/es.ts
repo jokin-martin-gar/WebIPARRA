@@ -338,24 +338,18 @@ export const es = {
     cta: "Quiero el cálculo con mis datos",
   },
   cta: {
-    text: "¿Quieres saber cuánto sería en tu empresa? Escríbenos o llámanos, sin compromiso.",
+    text: "¿Quieres saber cuánto sería en tu empresa? Te lo calculamos sin compromiso.",
+    /** Botón de la banda de precio (lleva al formulario). */
+    button: "Pide tu cálculo",
+    /** Botón genérico para cualquier otra banda que lleve al formulario. */
     write: "Escríbenos",
-    callMaider: "Llama a Maider",
-    callJoaquin: "Llama a Joaquin",
-    writeAdvisor: "Escribe a Maria Jose",
-    mailSubject: "Quiero saber el precio para mi empresa",
   },
   team: {
     eyebrow: "Quiénes somos",
     title: "Personas que conocen la empresa de la zona",
     intro: "Derecho laboral, economía y tecnología en el mismo equipo.",
+    teamLabel: "Equipo",
     people: [
-      {
-        initials: "MJR",
-        name: "Maria Jose Rodriguez",
-        role: "Socia de la asesoría Jakin",
-        text: "Más de 20 años al lado de empresas de la zona. Colabora con Iparra Laboral desde la asesoría Jakin.",
-      },
       {
         initials: "MA",
         name: "Maider Artano",
@@ -369,6 +363,14 @@ export const es = {
         text: "Doble titulación en ADE e Ingeniería Informática y máster en Banca y Regulación Financiera. Experiencia previa en PwC.",
       },
     ],
+    collaborator: {
+      label: "Colaboradora · Asesoría laboral",
+      initials: "MJR",
+      name: "Maria Jose Rodriguez",
+      role: "Socia de la asesoría Jakin",
+      text: "Más de 20 años al lado de empresas de la zona. Colabora con Iparra Laboral desde la asesoría Jakin.",
+      note: "Colabora con Iparra Laboral aportando su experiencia en asesoría laboral.",
+    },
   },
   trust: {
     eyebrow: "Confianza y datos",
@@ -420,8 +422,6 @@ export const es = {
     direct: "Si lo prefieres, llámanos o escríbenos",
     phones: "Teléfonos",
     email: "Correo",
-    advisor: "Maria Jose Rodriguez (Jakin)",
-    writeAdvisor: "Escribe a Maria Jose",
   },
   footer: {
     tagline: "La normativa laboral, aplicada a la situación real de tu empresa.",

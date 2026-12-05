@@ -3,7 +3,6 @@ import { CtaBand } from "./CtaBand";
 import { IconBox, iconProps, SectionHead } from "./ui";
 import { grantPrograms, grantsContent } from "@/lib/grants";
 import type { Lang } from "@/lib/i18n";
-import { site } from "@/lib/site";
 import { ids, mailto, sectionNo } from "@/lib/text";
 import type { Messages } from "@/messages/es";
 
@@ -11,7 +10,6 @@ import type { Messages } from "@/messages/es";
 export function Grants({ t, lang }: { t: Messages; lang: Lang }) {
   const g = grantsContent[lang];
   const stepIcons = [Search, FileText, Send, Rocket, Receipt];
-  const [maider, joaquin] = site.phones;
 
   return (
     <section id={ids.grants} aria-labelledby="grants-title">
@@ -144,15 +142,7 @@ export function Grants({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
       </div>
 
-      <CtaBand
-        compass
-        text={g.cta.text}
-        buttons={[
-          { href: mailto(g.cta.subject), label: t.cta.write, kind: "mail", primary: true },
-          { href: `tel:${maider.tel}`, label: t.cta.callMaider, kind: "tel" },
-          { href: `tel:${joaquin.tel}`, label: t.cta.callJoaquin, kind: "tel" },
-        ]}
-      />
+      <CtaBand compass text={g.cta.text} button={g.cta.button} />
     </section>
   );
 }

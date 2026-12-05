@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 import { SectionHead } from "./ui";
 import { path, type Lang } from "@/lib/i18n";
@@ -31,21 +31,6 @@ export function Contact({ t, lang }: { t: Messages; lang: Lang }) {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <h3 className="flex items-center gap-2 font-mono text-xs font-normal uppercase tracking-wide text-muted">
-                <Building2 size={14} strokeWidth={1.75} aria-hidden="true" />
-                {c.advisor}
-              </h3>
-              <p className="mt-3">
-                <a href={site.advisor.mailto} className="text-[1.0625rem] text-navy underline decoration-line underline-offset-4 hover:decoration-copper">
-                  {site.advisor.email}
-                </a>
-              </p>
-              <a href={site.advisor.mailto} className="btn-outline mt-3">
-                <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-                {c.writeAdvisor}
-              </a>
             </div>
             <div>
               <h3 className="flex items-center gap-2 font-mono text-xs font-normal uppercase tracking-wide text-muted">

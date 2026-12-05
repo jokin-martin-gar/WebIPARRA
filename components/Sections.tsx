@@ -311,26 +311,57 @@ export function Start({ t }: P) {
 }
 
 export function Team({ t }: P) {
+  const c = t.team.collaborator;
+  const label = "font-mono text-xs font-medium uppercase tracking-[0.14em] text-copper";
   return (
     <section id={ids.about} className="section" aria-labelledby="team-title">
       <div className="container">
         <SectionHead id="team-title" n={sectionNo.team} eyebrow={t.team.eyebrow} title={t.team.title} intro={t.team.intro} />
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {t.team.people.map((p) => (
-            <li key={p.name} className="card p-6" data-reveal>
+        {/* Escritorio: equipo (≈ 2/3) | línea vertical | colaboradora. Móvil y tableta: apilado con separador horizontal. */}
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_1px_minmax(0,0.85fr)] lg:gap-10">
+          <div>
+            <p id="team-label" className={label}>
+              {t.team.teamLabel}
+            </p>
+            <ul className="mt-4 grid gap-5 md:grid-cols-2" aria-labelledby="team-label">
+              {t.team.people.map((p) => (
+                <li key={p.name} className="card p-6" data-reveal>
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-mono text-base font-medium tracking-wide text-white" aria-hidden="true">
+                      {p.initials}
+                    </span>
+                    <div>
+                      <h3 className="text-lg leading-tight">{p.name}</h3>
+                      <p className="mt-1 text-sm text-copper">{p.role}</p>
+                    </div>
+                  </div>
+                  <p className="mt-5 text-[0.975rem] text-muted">{p.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <span className="h-px bg-line lg:h-auto lg:w-px" aria-hidden="true" />
+
+          <div>
+            <p id="collaborator-label" className={label}>
+              {c.label}
+            </p>
+            <div className="mt-4 rounded-lg border border-line p-6" aria-labelledby="collaborator-label" role="group" data-reveal>
               <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-mono text-base font-medium tracking-wide text-white" aria-hidden="true">
-                  {p.initials}
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-navy/30 font-mono text-base font-medium tracking-wide text-navy" aria-hidden="true">
+                  {c.initials}
                 </span>
                 <div>
-                  <h3 className="text-lg leading-tight">{p.name}</h3>
-                  <p className="mt-1 text-sm text-copper">{p.role}</p>
+                  <h3 className="text-lg leading-tight">{c.name}</h3>
+                  <p className="mt-1 text-sm text-muted">{c.role}</p>
                 </div>
               </div>
-              <p className="mt-5 text-[0.975rem] text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ul>
+              <p className="mt-5 text-[0.975rem] text-muted">{c.text}</p>
+              <p className="mt-4 border-t border-line pt-4 text-sm text-muted">{c.note}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

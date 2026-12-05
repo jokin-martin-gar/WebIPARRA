@@ -355,25 +355,17 @@ export const eu: Messages = {
   },
   // REVISAR EUSKERA (nativo)
   cta: {
-    text: "Zure enpresan zenbat izango litzatekeen jakin nahi duzu? Idatzi edo deitu, konpromisorik gabe.",
+    text: "Zure enpresan zenbat izango litzatekeen jakin nahi duzu? Konpromisorik gabe kalkulatuko dizugu.", // REVISAR EUSKERA (nativo)
+    button: "Eskatu zure kalkulua", // REVISAR EUSKERA (nativo)
     write: "Idatzi iezaguzu",
-    callMaider: "Deitu Maiderri",
-    callJoaquin: "Deitu Joaquini",
-    writeAdvisor: "Idatzi Maria Joseri", // REVISAR EUSKERA (nativo)
-    mailSubject: "Nire enpresarako prezioa jakin nahi dut",
   },
   // REVISAR EUSKERA (nativo)
   team: {
     eyebrow: "Nor gara",
     title: "Inguruko enpresa ezagutzen duten pertsonak",
     intro: "Lan-zuzenbidea, ekonomia eta teknologia talde berean.",
+    teamLabel: "Taldea", // REVISAR EUSKERA (nativo)
     people: [
-      {
-        initials: "MJR",
-        name: "Maria Jose Rodriguez",
-        role: "Jakin aholkularitzako bazkidea",
-        text: "20 urte baino gehiago inguruko enpresen ondoan. Jakin aholkularitzatik Iparra Laboralekin lankidetzan aritzen da.",
-      },
       {
         initials: "MA",
         name: "Maider Artano",
@@ -387,6 +379,14 @@ export const eu: Messages = {
         text: "ETZ eta Informatika Ingeniaritzako titulazio bikoitza eta Banka eta Finantza Erregulazioko masterra. Aurretiko esperientzia PwCn.",
       },
     ],
+    collaborator: {
+      label: "Lankidea · Lan-aholkularitza", // REVISAR EUSKERA (nativo)
+      initials: "MJR",
+      name: "Maria Jose Rodriguez",
+      role: "Jakin aholkularitzako bazkidea",
+      text: "20 urte baino gehiago inguruko enpresen ondoan. Jakin aholkularitzatik Iparra Laboralekin lankidetzan aritzen da.",
+      note: "Iparra Laboralekin lankidetzan aritzen da, lan-aholkularitzan duen esperientzia ekarriz.", // REVISAR EUSKERA (nativo)
+    },
   },
   // REVISAR EUSKERA (nativo)
   trust: {
@@ -440,8 +440,6 @@ export const eu: Messages = {
     direct: "Nahiago baduzu, deitu edo idatzi iezaguzu",
     phones: "Telefonoak",
     email: "Helbide elektronikoa",
-    advisor: "Maria Jose Rodriguez (Jakin)",
-    writeAdvisor: "Idatzi Maria Joseri", // REVISAR EUSKERA (nativo)
   },
   // REVISAR EUSKERA (nativo)
   footer: {
