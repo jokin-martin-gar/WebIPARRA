@@ -1,18 +1,20 @@
 /**
  * PIEZAS DE IPARRA: diagrama de «Elige solo lo que necesitas», ejemplos de combinación y configurador.
  *
- * - families: las tres familias, con su nombre en los tres idiomas.
+ * - families: las dos familias (App Iparra y Automatizaciones), con su nombre en los tres idiomas.
+ *   Los informes con plantilla son un módulo más de App Iparra.
  * - pieces: cada pieza, su familia, su nombre en los tres idiomas y la regla que aplica el configurador:
  *     plan  → plan mínimo que necesita (Esencial < Avanzado < Integral)
  *     tier  → nivel de automatización (Estándar, Conectada, Integración)
  *   `configOnly: true` = solo aparece en el configurador, no en el diagrama.
+ *   `detail` / `note` = explicación y nota corta que se ven bajo el nombre en el diagrama.
  * - combos: los tres ejemplos de combinación (ids de las piezas resaltadas).
  *
  * Aquí no va ningún precio: el configurador solo dice qué plan y qué nivel encajan.
  */
 import type { Lang } from "./i18n";
 
-export type FamilyId = "reports" | "app" | "auto";
+export type FamilyId = "app" | "auto";
 export type Plan = "Esencial" | "Avanzado" | "Integral";
 export type Tier = "Estándar" | "Conectada" | "Integración";
 export const PLANS: Plan[] = ["Esencial", "Avanzado", "Integral"];
@@ -22,21 +24,31 @@ type L = Record<Lang, string>;
 
 export const families: { id: FamilyId; name: L }[] = [
   // REVISAR EUSKERA (nativo): nombres en eu
-  { id: "reports", name: { es: "Informes con plantilla", eu: "Txantiloidun txostenak", en: "Template reports" } },
   { id: "app", name: { es: "App Iparra", eu: "Iparra aplikazioa", en: "Iparra app" } },
   { id: "auto", name: { es: "Automatizaciones", eu: "Automatizazioak", en: "Automations" } },
 ];
 
-export type Piece = { id: string; family: FamilyId; name: L; plan?: Plan; tier?: Tier; configOnly?: boolean };
+export type Piece = { id: string; family: FamilyId; name: L; plan?: Plan; tier?: Tier; configOnly?: boolean; detail?: L; note?: L };
 
 // REVISAR EUSKERA (nativo): nombres de las piezas en eu
 export const pieces: Piece[] = [
-  { id: "absentismo", family: "reports", plan: "Esencial", name: { es: "Absentismo", eu: "Absentismoa", en: "Absenteeism" } },
-  { id: "vacaciones", family: "reports", plan: "Esencial", name: { es: "Vacaciones y ausencias", eu: "Oporrak eta absentziak", en: "Holidays and absences" } },
-  { id: "plantilla", family: "reports", plan: "Esencial", name: { es: "Plantilla y contratos", eu: "Langileak eta kontratuak", en: "Workforce and contracts" } },
-  { id: "coste", family: "reports", plan: "Esencial", name: { es: "Coste laboral", eu: "Lan-kostua", en: "Labour cost" } },
-  { id: "terceros", family: "reports", plan: "Esencial", name: { es: "Informes para terceros", eu: "Hirugarrenentzako txostenak", en: "Reports for third parties" } },
-
+  // Primer módulo de App Iparra: se puede empezar solo con informes.
+  {
+    id: "informes",
+    family: "app",
+    plan: "Esencial",
+    name: { es: "Informes con plantilla", eu: "Txantiloidun txostenak", en: "Template reports" },
+    detail: {
+      es: "Absentismo, vacaciones y ausencias, plantilla y contratos, coste laboral e informes para terceros.",
+      eu: "Absentismoa, oporrak eta absentziak, langileak eta kontratuak, lan-kostua eta hirugarrenentzako txostenak.", // REVISAR EUSKERA (nativo)
+      en: "Absenteeism, holidays and absences, workforce and contracts, labour cost and reports for third parties.",
+    },
+    note: {
+      es: "Puedes empezar solo con este módulo",
+      eu: "Modulu honekin bakarrik has zaitezke", // REVISAR EUSKERA (nativo)
+      en: "You can start with just this module",
+    },
+  },
   { id: "panel", family: "app", plan: "Esencial", name: { es: "Panel con semáforo", eu: "Semaforodun panela", en: "Dashboard with traffic lights" } },
   { id: "ficha", family: "app", plan: "Esencial", name: { es: "Ficha de cada persona", eu: "Pertsona bakoitzaren fitxa", en: "Employee record" } },
   { id: "asistente", family: "app", plan: "Avanzado", name: { es: "Asistente de incidencias", eu: "Gorabeheren laguntzailea", en: "Incident assistant" } },
@@ -67,7 +79,7 @@ export const diagramPieces = pieces.filter((p) => !p.configOnly);
 
 /** Ejemplos de combinación: piezas resaltadas (las demás se ven en gris). */
 export const combos: { id: "reports" | "mailOrders" | "all"; pieces: string[] }[] = [
-  { id: "reports", pieces: pieces.filter((p) => p.family === "reports").map((p) => p.id) },
+  { id: "reports", pieces: ["informes"] },
   { id: "mailOrders", pieces: ["correo", "partes"] },
   { id: "all", pieces: diagramPieces.map((p) => p.id) },
 ];

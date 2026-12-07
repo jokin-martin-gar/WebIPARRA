@@ -140,17 +140,17 @@ export const eu: Messages = {
     eyebrow: "Piezaka",
     title: "Aukeratu behar duzuna bakarrik",
     intro: "Ez duzu dena kontratatu beharrik. Txostenak bakarrik har ditzakezu, zeregin bat automatizatu edo dena batera.",
-    diagramLabel: "Iparraren hiru pieza-familiak",
+    diagramLabel: "Iparraren bi pieza-familiak: Iparra aplikazioa eta automatizazioak", // REVISAR EUSKERA (nativo)
     combosTitle: "Konbinatzeko hiru modu",
     combos: {
-      reports: { quote: "«Txostenak bakarrik nahi ditut»", text: "Txostenen familia bakarrik." },
+      reports: { quote: "«Txostenak bakarrik nahi ditut»", text: "Aplikazioaren txosten-modulua bakarrik." }, // REVISAR EUSKERA (nativo)
       mailOrders: { quote: "«Posta eta parteak kendu nahi ditut gainetik»", text: "Bi automatizazio, aplikaziorik gabe." },
-      all: { quote: "«Dena nahi dut»", text: "Aplikazio osoa, txostenak eta automatizazioak." },
+      all: { quote: "«Dena nahi dut»", text: "Aplikazio osoa, txostenak barne, eta automatizazioak." }, // REVISAR EUSKERA (nativo)
     },
     chosen: "Aukeratutako piezak",
     closing: "Pieza batekin hasten zara eta nahi duzunean gehitzen dituzu besteak. Programaz aldatu gabe.",
     config: {
-      title: "Osatu zure Iparra",
+      title: "Eraiki zure Iparra", // REVISAR EUSKERA (nativo)
       intro: "Markatu interesatzen zaizkizun piezak eta ikusi zer egokitzen zaizun. Ez da ezer gordetzen eta ez da orri honetatik ateratzen.",
       panelTitle: "Zure Iparra",
       empty: "Oraindik ez duzu piezarik aukeratu.",
@@ -361,7 +361,7 @@ export const eu: Messages = {
   // REVISAR EUSKERA (nativo)
   team: {
     eyebrow: "Nor gara",
-    title: "Inguruko enpresa ezagutzen duten pertsonak",
+    title: "Iparra Laboral-eko taldea", // REVISAR EUSKERA (nativo)
     intro: "Ekonomia, lan-kudeaketa eta teknologia taldean, inguruko lan-aholkularitza baten laguntzarekin.", // REVISAR EUSKERA (nativo),
     teamLabel: "Taldea", // REVISAR EUSKERA (nativo)
     people: [

@@ -26,9 +26,10 @@ export function Configurator({ t, lang }: { t: Messages["pieces"]["config"]; lan
     t.mailIntro,
     "",
     ...families.flatMap((f) => {
-      const names = s.chosen.filter((p) => p.family === f.id).map((p) => `- ${p.name[lang]}`);
-      return names.length ? [`${f.name[lang]}:`, ...names, ""] : [];
+      const names = s.chosen.filter((p) => p.family === f.id).map((p) => p.name[lang]);
+      return names.length ? [`${f.name[lang]}: ${names.join(", ")}`] : [];
     }),
+    "",
     planLine,
     autoLine && `${autoLine} ${tiersText}`,
   ].join("\n");

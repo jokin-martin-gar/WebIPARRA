@@ -17,7 +17,7 @@ export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
 
         {/* Diagrama: siempre visible, sin interacción */}
         <figure className="mt-8" aria-label={p.diagramLabel}>
-          <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr]">
             {families.map((f, i) => {
               const s = familyStyle[f.id];
               return (
@@ -36,9 +36,19 @@ export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
                       {diagramPieces
                         .filter((x) => x.family === f.id)
                         .map((x) => (
-                          <li key={x.id} className="flex items-center gap-3 border-t border-line px-4 py-2.5 text-[0.95rem]">
+                          <li key={x.id} className={`flex gap-3 border-t border-line px-4 py-2.5 text-[0.95rem] ${x.detail ? "items-start" : "items-center"}`}>
                             <span className={`h-5 w-1.5 shrink-0 rounded-sm ${s.bg}`} aria-hidden="true" />
-                            {x.name[lang]}
+                            {x.detail ? (
+                              <span>
+                                <span className="block">{x.name[lang]}</span>
+                                <span className="mt-0.5 block text-sm text-muted">{x.detail[lang]}</span>
+                                {x.note && (
+                                  <span className="mt-1.5 inline-block rounded-sm bg-copper/10 px-1.5 py-0.5 text-xs font-medium text-copper">{x.note[lang]}</span>
+                                )}
+                              </span>
+                            ) : (
+                              x.name[lang]
+                            )}
                           </li>
                         ))}
                     </ul>

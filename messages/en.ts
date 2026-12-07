@@ -129,12 +129,12 @@ export const en: Messages = {
     eyebrow: "Piece by piece",
     title: "Choose only what you need",
     intro: "You don't have to take everything. You can have just the reports, automate one task or put it all together.",
-    diagramLabel: "The three families of Iparra pieces",
+    diagramLabel: "The two families of Iparra pieces: Iparra app and Automations",
     combosTitle: "Three ways to combine them",
     combos: {
-      reports: { quote: "“I only want reports”", text: "Just the reports family." },
+      reports: { quote: "“I only want reports”", text: "Just the app's reports module." },
       mailOrders: { quote: "“I just want to get rid of the email and the work orders”", text: "Two automations, no app." },
-      all: { quote: "“I want it all”", text: "The full app, the reports and the automations." },
+      all: { quote: "“I want it all”", text: "The full app, reports included, and the automations." },
     },
     chosen: "Chosen pieces",
     closing: "Start with one piece and add others whenever you like. Without switching software.",
@@ -341,7 +341,7 @@ export const en: Messages = {
   },
   team: {
     eyebrow: "About us",
-    title: "People who know local businesses",
+    title: "The Iparra Laboral team",
     intro: "Economics, employment management and technology in the team, backed by a local employment advisory firm.",
     teamLabel: "Team",
     people: [

@@ -97,7 +97,7 @@ Horas a la semana que se recuperan, según el número de personas (1-500, 25 por
 
 ### Configurador (`lib/pieces.ts`)
 
-Tres familias (informes, app y automatizaciones). Cada pieza lleva el plan o el nivel que activa:
+Dos familias: App Iparra (con «Informes con plantilla» como primer módulo) y automatizaciones. Cada pieza lleva el plan o el nivel que activa:
 
 - Plan: **Esencial** (informes, panel, ficha, normativa); **Avanzado** si hay asistente o expedientes; **Integral** si hay simulador o varios centros.
 - Automatizaciones: **Estándar** (correo, agenda, recordatorios); **Conectada** (partes, documentos); **Integración** (ERP o nóminas).

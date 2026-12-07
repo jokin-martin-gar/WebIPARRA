@@ -130,17 +130,17 @@ export const es = {
     eyebrow: "Por piezas",
     title: "Elige solo lo que necesitas",
     intro: "No hace falta contratarlo todo. Puedes quedarte solo con los informes, automatizar una tarea o juntarlo todo.",
-    diagramLabel: "Las tres familias de piezas de Iparra",
+    diagramLabel: "Las dos familias de piezas de Iparra: App Iparra y Automatizaciones",
     combosTitle: "Tres formas de combinarlas",
     combos: {
-      reports: { quote: "«Solo quiero informes»", text: "Solo la familia de informes." },
+      reports: { quote: "«Solo quiero informes»", text: "Solo el módulo de informes de la app." },
       mailOrders: { quote: "«Solo quiero quitarme el correo y los partes»", text: "Dos automatizaciones, sin app." },
-      all: { quote: "«Lo quiero todo»", text: "La app completa, los informes y las automatizaciones." },
+      all: { quote: "«Lo quiero todo»", text: "La app completa, con los informes, y las automatizaciones." },
     },
     chosen: "Piezas elegidas",
     closing: "Empiezas con una pieza y añades otras cuando quieras. Sin cambiar de programa.",
     config: {
-      title: "Arma tu Iparra",
+      title: "Construye tu Iparra",
       intro: "Marca las piezas que te interesan y mira qué te encaja. Nada se guarda ni sale de esta página.",
       panelTitle: "Tu Iparra",
       empty: "Todavía no has elegido ninguna pieza.",
@@ -344,7 +344,7 @@ export const es = {
   },
   team: {
     eyebrow: "Quiénes somos",
-    title: "Personas que conocen la empresa de la zona",
+    title: "El equipo de Iparra Laboral",
     intro: "Economía, gestión laboral y tecnología en el equipo, con el apoyo de una asesoría laboral de la zona.",
     teamLabel: "Equipo",
     people: [
