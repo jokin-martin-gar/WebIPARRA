@@ -27,16 +27,17 @@ export function Pieces({ t, lang }: { t: Messages; lang: Lang }) {
                       <Plus size={22} strokeWidth={1.75} />
                     </span>
                   )}
-                  <div className="card overflow-hidden" data-reveal>
+                  {/* Las filas se reparten el alto: así la columna con menos piezas no deja hueco abajo. */}
+                  <div className="card flex flex-col overflow-hidden" data-reveal>
                     <p className={`flex items-center gap-2.5 px-4 py-3 font-semibold text-white ${s.bg}`}>
                       <s.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                       {f.name[lang]}
                     </p>
-                    <ul>
+                    <ul className="flex flex-1 flex-col">
                       {diagramPieces
                         .filter((x) => x.family === f.id)
                         .map((x) => (
-                          <li key={x.id} className={`flex gap-3 border-t border-line px-4 py-2.5 text-[0.95rem] ${x.detail ? "items-start" : "items-center"}`}>
+                          <li key={x.id} className={`flex flex-1 gap-3 border-t border-line px-4 py-2.5 text-[0.95rem] ${x.detail ? "items-start" : "items-center"}`}>
                             <span className={`h-5 w-1.5 shrink-0 rounded-sm ${s.bg}`} aria-hidden="true" />
                             {x.detail ? (
                               <span>

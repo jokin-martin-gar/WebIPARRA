@@ -119,8 +119,8 @@ export const en: Messages = {
       },
       {
         id: "informes",
-        title: "Reports",
-        text: "Absenteeism, impact of a collective agreement, compliance. Reports with your branding, ready for the management committee.",
+        title: "Template reports",
+        text: "Absenteeism, holidays and absences, workforce and contracts, labour cost and reports for third parties. With your branding, ready for the management committee.",
         media: "Silent clip: opening an absenteeism report.",
       },
     ],

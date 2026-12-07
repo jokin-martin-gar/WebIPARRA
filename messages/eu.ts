@@ -129,8 +129,8 @@ export const eu: Messages = {
       },
       {
         id: "informes",
-        title: "Txostenak",
-        text: "Absentismoa, hitzarmen baten eragina, betetzea. Zure markadun txostenak, zuzendaritza-batzorderako prest.",
+        title: "Txantiloidun txostenak", // REVISAR EUSKERA (nativo)
+        text: "Absentismoa, oporrak eta absentziak, langileak eta kontratuak, lan-kostua eta hirugarrenentzako txostenak. Zure markarekin, zuzendaritza-batzorderako prest.", // REVISAR EUSKERA (nativo)
         media: "Soinurik gabeko klipa: absentismo-txosten bat irekitzea.",
       },
     ],

@@ -120,8 +120,8 @@ export const es = {
       },
       {
         id: "informes",
-        title: "Informes",
-        text: "Absentismo, impacto de un convenio, cumplimiento. Informes con tu marca, listos para el comité de dirección.",
+        title: "Informes con plantilla",
+        text: "Absentismo, vacaciones y ausencias, plantilla y contratos, coste laboral e informes para terceros. Con tu marca, listos para el comité de dirección.",
         media: "Clip sin sonido: apertura de un informe de absentismo.",
       },
     ],

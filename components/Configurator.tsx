@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Mail, RotateCcw } from "lucide-react";
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { familyStyle } from "./familyStyle";
 import type { Lang } from "@/lib/i18n";
 import { families, pieces, summarize } from "@/lib/pieces";
@@ -54,9 +54,18 @@ export function Configurator({ t, lang }: { t: Messages["pieces"]["config"]; lan
                     .filter((p) => p.family === f.id)
                     .map((p) => {
                       const on = selected.includes(p.id);
+                      const noteId = p.note ? `${id}-${p.id}-note` : undefined;
                       return (
-                        <label key={p.id} className="cursor-pointer">
-                          <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(p.id)} id={`${id}-${p.id}`} />
+                        <Fragment key={p.id}>
+                        <label className="cursor-pointer">
+                          <input
+                            type="checkbox"
+                            className="peer sr-only"
+                            checked={on}
+                            onChange={() => toggle(p.id)}
+                            id={`${id}-${p.id}`}
+                            aria-describedby={noteId}
+                          />
                           <span
                             className={`inline-flex min-h-[40px] items-center gap-2 rounded-md border px-3 py-1.5 text-[0.925rem] transition-colors duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-copper ${
                               on ? `border-transparent text-white ${st.bg}` : "border-line bg-white text-ink hover:border-navy/40"
@@ -71,6 +80,12 @@ export function Configurator({ t, lang }: { t: Messages["pieces"]["config"]; lan
                             {p.name[lang]}
                           </span>
                         </label>
+                        {p.note && (
+                          <span id={noteId} className="self-center rounded-sm bg-copper/10 px-1.5 py-0.5 text-xs font-medium text-copper">
+                            {p.note[lang]}
+                          </span>
+                        )}
+                        </Fragment>
                       );
                     })}
                 </div>
