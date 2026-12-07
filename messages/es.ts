@@ -260,7 +260,7 @@ export const es = {
       title: "La cuota: el plan",
       intro: "Cada plan incluye todo lo del anterior.",
       items: [
-        { name: "Esencial", lead: "Ver y anticiparse", features: ["Panel con semáforo y alertas", "Ficha de cada persona", "Normativa y cumplimiento", "Informes"] },
+        { name: "Esencial", lead: "Ver y anticiparse", features: ["Panel con semáforo y alertas", "Ficha de cada persona", "Normativa y cumplimiento", "Informes con plantilla"] },
         { name: "Avanzado", lead: "Actuar ante cada incidencia", features: ["Todo lo de Esencial", "Asistente de incidencias", "Expedientes con plazos legales", "Documentos listos para firmar"] },
         { name: "Integral", lead: "Decidir con datos", features: ["Todo lo de Avanzado", "Simulador de decisiones", "Analítica de plantilla", "Varios centros de trabajo"] },
       ],

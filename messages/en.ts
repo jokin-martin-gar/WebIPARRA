@@ -259,7 +259,7 @@ export const en: Messages = {
       title: "The fee: the plan",
       intro: "Each plan includes everything in the previous one.",
       items: [
-        { name: "Esencial", lead: "See and anticipate", features: ["Dashboard with traffic lights and alerts", "Employee record", "Regulations and compliance", "Reports"] },
+        { name: "Esencial", lead: "See and anticipate", features: ["Dashboard with traffic lights and alerts", "Employee record", "Regulations and compliance", "Template reports"] },
         { name: "Avanzado", lead: "Act on every incident", features: ["Everything in Esencial", "Incident assistant", "Case files with legal deadlines", "Documents ready to sign"] },
         { name: "Integral", lead: "Decide with data", features: ["Everything in Avanzado", "Decision simulator", "Workforce analytics", "Multiple workplaces"] },
       ],

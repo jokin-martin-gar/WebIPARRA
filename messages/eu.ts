@@ -274,7 +274,7 @@ export const eu: Messages = {
       title: "Kuota: plana",
       intro: "Plan bakoitzak aurrekoaren guztia barne hartzen du.",
       items: [
-        { name: "Esencial", lead: "Ikusi eta aurreratu", features: ["Semaforodun panela eta alertak", "Pertsona bakoitzaren fitxa", "Araudia eta betetzea", "Txostenak"] },
+        { name: "Esencial", lead: "Ikusi eta aurreratu", features: ["Semaforodun panela eta alertak", "Pertsona bakoitzaren fitxa", "Araudia eta betetzea", "Txantiloidun txostenak"] }, // REVISAR EUSKERA (nativo)
         { name: "Avanzado", lead: "Gorabehera bakoitzean jardun", features: ["Esencial-en guztia", "Gorabeheren laguntzailea", "Lege-epeak dituzten espedienteak", "Sinatzeko prest dauden dokumentuak"] },
         { name: "Integral", lead: "Datuekin erabaki", features: ["Avanzado-ren guztia", "Erabakien simulagailua", "Langileen analitika", "Hainbat lantoki"] },
       ],
