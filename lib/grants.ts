@@ -12,14 +12,13 @@
  */
 import type { Lang } from "./i18n";
 
-export type GrantId = "industriaDigitala" | "ia" | "gipuzkoaDigitala" | "inplantalariak" | "fundae";
+export type GrantId = "industriaDigitala" | "ia" | "gipuzkoaDigitala" | "inplantalariak";
 
 export const grantPrograms: { id: GrantId; url: string }[] = [
   { id: "industriaDigitala", url: "https://www.spri.eus/es/ayudas/industria-digitala/" },
   { id: "ia", url: "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601265a.shtml" },
   { id: "gipuzkoaDigitala", url: "https://egoitza.gipuzkoa.eus/es/subvenciones" },
   { id: "inplantalariak", url: "https://www.spri.eus/es/ayudas/inplantalariak/" },
-  { id: "fundae", url: "https://fundae.es/atencionusuario/faq" },
 ];
 
 type Program = { org: string; name: string; who: string; covers: string; amount: string };
@@ -79,13 +78,6 @@ export const grantsContent: Record<Lang, GrantsContent> = {
         who: "Microempresas y personas autónomas de Euskadi.",
         covers: "Asesoramiento e implantación tecnológica.",
         amount: "Servicio gratuito.",
-      },
-      fundae: {
-        org: "FUNDAE",
-        name: "Formación bonificada",
-        who: "Cualquier empresa.",
-        covers: "La formación de tu equipo en Iparra puede pagarse con el crédito de formación de la empresa, que se descuenta en los seguros sociales.",
-        amount: "Según el crédito de formación de tu empresa.",
       },
     },
     nextCalls: {
@@ -170,13 +162,6 @@ export const grantsContent: Record<Lang, GrantsContent> = {
         covers: "Aholkularitza eta ezarpen teknologikoa.",
         amount: "Doako zerbitzua.",
       },
-      fundae: {
-        org: "FUNDAE",
-        name: "Prestakuntza hobaria",
-        who: "Edozein enpresa.",
-        covers: "Zure taldearen Iparrako prestakuntza enpresaren prestakuntza-kredituarekin ordain daiteke, gizarte-aseguruetan deskontatzen dena.",
-        amount: "Zure enpresaren prestakuntza-kredituaren arabera.",
-      },
     },
     nextCalls: {
       before: "2026ko deialdiak martxoaren eta apirilaren artean argitaratu ziren. Nahi baduzu, ",
@@ -258,13 +243,6 @@ export const grantsContent: Record<Lang, GrantsContent> = {
         who: "Micro-companies and self-employed people in the Basque Country.",
         covers: "Technology advice and implementation.",
         amount: "Free service.",
-      },
-      fundae: {
-        org: "FUNDAE",
-        name: "Subsidised training",
-        who: "Any company.",
-        covers: "Training your team on Iparra can be paid with the company's training credit, which is deducted from social security contributions.",
-        amount: "Depends on your company's training credit.",
       },
     },
     nextCalls: {
